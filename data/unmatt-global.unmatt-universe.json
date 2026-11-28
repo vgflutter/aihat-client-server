@@ -1,0 +1,5983 @@
+{
+  "format": "unmatt-universe",
+  "schemaVersion": 1,
+  "id": "unmatt-global",
+  "version": "2026.11.28",
+  "name": "Universo globale Unmatt",
+  "description": "Selezione iniziale Unmatt. Prezzi, composizioni e dati di mercato vengono richiesti con le proprie API.",
+  "author": "Unmatt",
+  "license": "Curated selection and classification; see data/README.md. Market data excluded.",
+  "createdAt": "2026-11-27T23:12:13.347Z",
+  "taxonomy": {
+    "_id": "universe_taxonomy_v2_1",
+    "version": "2.1",
+    "groups": [
+      {
+        "groupId": "CASH_MANAGEMENT",
+        "name": "Cash / Cash management",
+        "type": "cash_management",
+        "assetClass": "cash",
+        "description_en": "Cash and cash-management building blocks.",
+        "categoryIds": [
+          "CASH_MMF_CORE",
+          "CASH_ULTRASHORT_OPT"
+        ]
+      },
+      {
+        "groupId": "EQ_CORE_BLOCKS",
+        "name": "Equity ETF — Core (alternative blocks)",
+        "type": "core_alternatives",
+        "assetClass": "equity",
+        "description_en": "Equity core alternatives designed to reduce redundant mixes and hidden overlaps (e.g., World+US double-counting).",
+        "blocks": [
+          {
+            "blockId": "EQ_CORE_ONE_FUND_GLOBAL",
+            "name": "Equity Core — One-fund Global",
+            "categoryIds": [
+              "EQ_ALL_WORLD_CORE"
+            ]
+          },
+          {
+            "blockId": "EQ_CORE_TWO_FUND_GLOBAL",
+            "name": "Equity Core — Two-fund Global",
+            "categoryIds": [
+              "EQ_DEV_WORLD_CORE",
+              "EQ_EM_CORE"
+            ]
+          },
+          {
+            "blockId": "EQ_CORE_US_SPLIT",
+            "name": "Equity Core — US + ex-US + EM",
+            "categoryIds": [
+              "EQ_US_BROAD_OPT",
+              "EQ_DEV_EXUS_OPT",
+              "EQ_EM_CORE"
+            ],
+            "notes_en": "Designed for explicit US + Developed ex-US exposure (avoiding hidden US overlap); EM acts as the emerging sleeve."
+          }
+        ]
+      },
+      {
+        "groupId": "EQ_REGIONAL_SLEEVES",
+        "name": "Equity ETF — Regional sleeves (optional)",
+        "type": "sleeves",
+        "assetClass": "equity",
+        "description_en": "Optional regional sleeves to express regional balance or home preference.",
+        "categoryIds": [
+          "EQ_EUROPE_BROAD_OPT",
+          "EQ_JAPAN_BROAD_OPT",
+          "EQ_HOME_BIAS_OPT",
+          "EQ_PACIFIC_EX_JAPAN_OPT"
+        ]
+      },
+      {
+        "groupId": "EQ_TILTS",
+        "name": "Equity ETF — Tilts (size / factor)",
+        "type": "tilts",
+        "assetClass": "equity",
+        "description_en": "Controlled, secondary sleeves that tilt equity exposure (typically smaller than the core).",
+        "categoryIds": [
+          "EQ_DEV_SMALL_CAP_TILT",
+          "EQ_FACTOR_QUALITY_TILT",
+          "EQ_FACTOR_MINVOL_TILT",
+          "EQ_FACTOR_VALUE_TILT_OPT",
+          "EQ_FACTOR_MOMENTUM_TILT_OPT",
+          "EQ_FACTOR_DIVIDEND_INCOME_TILT_OPT"
+        ]
+      },
+      {
+        "groupId": "EQ_DIVERSIFIERS",
+        "name": "Equity-like diversifiers (optional)",
+        "type": "optional",
+        "assetClass": "equity",
+        "description_en": "Equity-like diversifiers with distinct drivers vs broad equities.",
+        "categoryIds": [
+          "EQ_REIT_OPT"
+        ]
+      },
+      {
+        "groupId": "EQ_SATELLITES",
+        "name": "Equity ETF — Satellites (concentrated)",
+        "type": "satellites",
+        "assetClass": "equity",
+        "description_en": "Concentrated sleeves (sector/thematic) with higher concentration risk than the core.",
+        "categoryIds": [
+          "EQ_SECTOR_SAT",
+          "EQ_THEME_SAT"
+        ]
+      },
+      {
+        "groupId": "SINGLE_STOCKS",
+        "name": "Single stocks (optional)",
+        "type": "optional",
+        "assetClass": "equity",
+        "description_en": "Individual stocks with higher idiosyncratic risk than diversified funds.",
+        "categoryIds": [
+          "STOCK_LARGE_OPT"
+        ]
+      },
+      {
+        "groupId": "BD_CORE_BLOCKS",
+        "name": "Bond ETF — Core (alternative blocks)",
+        "type": "core_alternatives",
+        "assetClass": "bonds",
+        "description_en": "Bond core alternatives: aggregate (government + investment-grade credit) or government-only.",
+        "blocks": [
+          {
+            "blockId": "BD_CORE_AGG",
+            "name": "Bond Core — One-fund Aggregate",
+            "categoryIds": [
+              "BD_GLOBAL_AGG_CORE"
+            ]
+          },
+          {
+            "blockId": "BD_CORE_GOV_ONLY",
+            "name": "Bond Core — Government-only",
+            "categoryIds": [
+              "BD_GOV_GLOBAL_CORE"
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "BD_DURATION_SLEEVES",
+        "name": "Bond ETF — Duration sleeves",
+        "type": "sleeves",
+        "assetClass": "bonds",
+        "description_en": "Government bond sleeves by duration; long duration is a duration tilt.",
+        "categoryIds": [
+          "BD_GOV_SHORT_CORE",
+          "BD_GOV_INTERMEDIATE_OPT",
+          "BD_GOV_LONG_TILT"
+        ]
+      },
+      {
+        "groupId": "BD_CREDIT_SLEEVES",
+        "name": "Bond ETF — Credit sleeves",
+        "type": "sleeves",
+        "assetClass": "bonds",
+        "description_en": "Credit sleeves to adjust credit risk separately from the bond core.",
+        "categoryIds": [
+          "BD_CORP_IG_OPT",
+          "BD_HIGH_YIELD_SAT",
+          "BD_EM_DEBT_SAT"
+        ]
+      },
+      {
+        "groupId": "BD_INFLATION_HEDGE",
+        "name": "Bond ETF — Inflation hedge",
+        "type": "tilts",
+        "assetClass": "bonds",
+        "description_en": "Inflation-linked bond sleeve used as an inflation-hedge tilt.",
+        "categoryIds": [
+          "BD_INFLATION_LINKED_TILT"
+        ]
+      },
+      {
+        "groupId": "COMMODITIES",
+        "name": "Commodities (optional)",
+        "type": "optional",
+        "assetClass": "commodities",
+        "description_en": "Commodity sleeves used as diversifiers.",
+        "categoryIds": [
+          "CM_GOLD_OPT",
+          "CM_BROAD_OPT"
+        ]
+      },
+      {
+        "groupId": "TACTICAL_BETS",
+        "name": "Tactical Bets",
+        "type": "tactical",
+        "assetClass": "mixed",
+        "description_en": "High-volatility tactical ideas and opportunistic exposures.",
+        "categoryIds": [
+          "HIGH_VOL_BETS"
+        ]
+      },
+      {
+        "groupId": "BD_REGIONAL_SLEEVES",
+        "name": "Bond ETF - Regional / currency sleeves",
+        "type": "sleeves",
+        "assetClass": "bonds",
+        "categoryIds": [
+          "BD_US_AGG_OPT"
+        ],
+        "notes_en": "Optional USD aggregate bond sleeve; use only when USD bond exposure is intentional."
+      },
+      {
+        "groupId": "ALTERNATIVES",
+        "name": "Alternatives / Crypto ETPs",
+        "type": "satellites",
+        "assetClass": "alternatives",
+        "description_en": "Alternative satellite exposures such as bitcoin and crypto exchange-traded products.",
+        "categoryIds": [
+          "ALT_CRYPTO_ETP_SAT"
+        ]
+      }
+    ],
+    "categories": [
+      {
+        "id": "CASH_MMF_CORE",
+        "name": "Money Market (core)",
+        "assetClass": "cash",
+        "role": "core",
+        "description_en": "Very low-volatility money market funds used for cash management, ideally aligned to the portfolio base currency.",
+        "investmentFactors": {
+          "growth": 0,
+          "value": 0,
+          "quality": 0.75,
+          "smallCap": 0,
+          "income": 0.25
+        }
+      },
+      {
+        "id": "CASH_ULTRASHORT_OPT",
+        "name": "Ultra-short bonds (optional)",
+        "assetClass": "bonds",
+        "role": "optional",
+        "description_en": "Cash-like bond sleeve; still exposed to interest-rate risk and small drawdowns (not true cash).",
+        "investmentFactors": {
+          "growth": 0,
+          "value": 0,
+          "quality": 0.7,
+          "smallCap": 0,
+          "income": 0.3
+        }
+      },
+      {
+        "id": "EQ_ALL_WORLD_CORE",
+        "name": "All-World / ACWI (core)",
+        "assetClass": "equity",
+        "role": "core",
+        "description_en": "Single global equity fund covering developed + emerging markets for simple equity allocations.",
+        "investmentFactors": {
+          "growth": 0.3,
+          "value": 0.2,
+          "quality": 0.2,
+          "smallCap": 0.1,
+          "income": 0.2
+        }
+      },
+      {
+        "id": "EQ_DEV_WORLD_CORE",
+        "name": "Developed World (core)",
+        "assetClass": "equity",
+        "role": "core",
+        "description_en": "Broad developed-markets global equity exposure; main equity building block and typically US-heavy.",
+        "investmentFactors": {
+          "growth": 0.28,
+          "value": 0.22,
+          "quality": 0.22,
+          "smallCap": 0.08,
+          "income": 0.2
+        }
+      },
+      {
+        "id": "EQ_EM_CORE",
+        "name": "Emerging Markets (core)",
+        "assetClass": "equity",
+        "role": "core",
+        "description_en": "Broad emerging-markets equity exposure to complement developed markets or to pair with US/ex-US splits.",
+        "investmentFactors": {
+          "growth": 0.3,
+          "value": 0.25,
+          "quality": 0.1,
+          "smallCap": 0.2,
+          "income": 0.15
+        }
+      },
+      {
+        "id": "EQ_US_BROAD_OPT",
+        "name": "US broad (optional)",
+        "assetClass": "equity",
+        "role": "optional",
+        "description_en": "Broad US equity sleeve to control US exposure explicitly and avoid hidden overlap in global funds.",
+        "investmentFactors": {
+          "growth": 0.38,
+          "value": 0.12,
+          "quality": 0.2,
+          "smallCap": 0.05,
+          "income": 0.25
+        }
+      },
+      {
+        "id": "EQ_DEV_EXUS_OPT",
+        "name": "Developed ex-US (optional)",
+        "assetClass": "equity",
+        "role": "optional",
+        "description_en": "Developed markets excluding the US; enables clean US + ex-US constructions without double-counting the US.",
+        "investmentFactors": {
+          "growth": 0.2,
+          "value": 0.28,
+          "quality": 0.2,
+          "smallCap": 0.07,
+          "income": 0.25
+        }
+      },
+      {
+        "id": "EQ_EUROPE_BROAD_OPT",
+        "name": "Europe broad (optional)",
+        "assetClass": "equity",
+        "role": "optional",
+        "description_en": "Broad developed Europe equity sleeve for regional balance.",
+        "investmentFactors": {
+          "growth": 0.15,
+          "value": 0.3,
+          "quality": 0.2,
+          "smallCap": 0.05,
+          "income": 0.3
+        }
+      },
+      {
+        "id": "EQ_JAPAN_BROAD_OPT",
+        "name": "Japan broad (optional)",
+        "assetClass": "equity",
+        "role": "optional",
+        "description_en": "Broad Japan equity sleeve for regional balance.",
+        "investmentFactors": {
+          "growth": 0.18,
+          "value": 0.27,
+          "quality": 0.2,
+          "smallCap": 0.1,
+          "income": 0.25
+        }
+      },
+      {
+        "id": "EQ_HOME_BIAS_OPT",
+        "name": "Home bias (optional)",
+        "assetClass": "equity",
+        "role": "optional",
+        "description_en": "Home-country equity sleeve parameterized by a country tag (e.g., CH/IT/DE) to express local preference.",
+        "investmentFactors": {
+          "growth": 0.22,
+          "value": 0.23,
+          "quality": 0.2,
+          "smallCap": 0.1,
+          "income": 0.25
+        }
+      },
+      {
+        "id": "EQ_DEV_SMALL_CAP_TILT",
+        "name": "Developed Small Cap (tilt)",
+        "assetClass": "equity",
+        "role": "tilt",
+        "description_en": "Developed-markets small-cap equity tilt; adds size diversification and typically higher volatility.",
+        "investmentFactors": {
+          "growth": 0.18,
+          "value": 0.22,
+          "quality": 0.05,
+          "smallCap": 0.5,
+          "income": 0.05
+        }
+      },
+      {
+        "id": "EQ_FACTOR_QUALITY_TILT",
+        "name": "Quality factor (tilt)",
+        "assetClass": "equity",
+        "role": "tilt",
+        "description_en": "Systematic equity quality tilt; often more robust than narrow themes.",
+        "investmentFactors": {
+          "growth": 0.05,
+          "value": 0.1,
+          "quality": 0.75,
+          "smallCap": 0,
+          "income": 0.1
+        }
+      },
+      {
+        "id": "EQ_FACTOR_MINVOL_TILT",
+        "name": "Minimum Volatility factor (tilt)",
+        "assetClass": "equity",
+        "role": "tilt",
+        "description_en": "Systematic low-volatility equity tilt; defensive style sleeve with different cycle behavior.",
+        "investmentFactors": {
+          "growth": 0.05,
+          "value": 0.1,
+          "quality": 0.65,
+          "smallCap": 0,
+          "income": 0.2
+        }
+      },
+      {
+        "id": "EQ_FACTOR_VALUE_TILT_OPT",
+        "name": "Value factor (tilt)",
+        "assetClass": "equity",
+        "role": "tilt",
+        "description_en": "Systematic value tilt; optional classic factor sleeve alongside quality/min-vol.",
+        "investmentFactors": {
+          "growth": 0.05,
+          "value": 0.7,
+          "quality": 0.1,
+          "smallCap": 0.05,
+          "income": 0.1
+        }
+      },
+      {
+        "id": "EQ_REIT_OPT",
+        "name": "REIT / Listed Real Estate (optional)",
+        "assetClass": "equity",
+        "role": "optional",
+        "description_en": "Listed real estate / REIT exposure; distinct drivers and interest-rate sensitivity vs broad equities.",
+        "investmentFactors": {
+          "growth": 0.1,
+          "value": 0.2,
+          "quality": 0.15,
+          "smallCap": 0.05,
+          "income": 0.5
+        }
+      },
+      {
+        "id": "EQ_SECTOR_SAT",
+        "name": "Sector ETFs (satellite)",
+        "assetClass": "equity",
+        "role": "satellite",
+        "description_en": "Single-sector equity exposure (e.g., Tech, Healthcare); concentrated sleeve.",
+        "investmentFactors": {
+          "growth": 0.4,
+          "value": 0.2,
+          "quality": 0.1,
+          "smallCap": 0.1,
+          "income": 0.2
+        }
+      },
+      {
+        "id": "EQ_THEME_SAT",
+        "name": "Thematic ETFs (satellite)",
+        "assetClass": "equity",
+        "role": "satellite",
+        "description_en": "Thematic equity exposure (e.g., AI, clean energy); concentrated and often higher volatility.",
+        "investmentFactors": {
+          "growth": 0.6,
+          "value": 0.05,
+          "quality": 0.1,
+          "smallCap": 0.15,
+          "income": 0.1
+        }
+      },
+      {
+        "id": "STOCK_LARGE_OPT",
+        "name": "Single stocks (large/mega-cap) (optional)",
+        "assetClass": "equity",
+        "role": "optional",
+        "description_en": "Individual large/mega-cap stocks; higher idiosyncratic risk than diversified funds.",
+        "investmentFactors": {
+          "growth": 0.3,
+          "value": 0.2,
+          "quality": 0.2,
+          "smallCap": 0,
+          "income": 0.3
+        }
+      },
+      {
+        "id": "BD_GLOBAL_AGG_CORE",
+        "name": "Global Aggregate bonds (core)",
+        "assetClass": "bonds",
+        "role": "core",
+        "description_en": "Broad bond core (government + investment-grade credit) in one fund; baseline fixed-income block.",
+        "investmentFactors": {
+          "growth": 0,
+          "value": 0,
+          "quality": 0.55,
+          "smallCap": 0,
+          "income": 0.45
+        }
+      },
+      {
+        "id": "BD_GOV_GLOBAL_CORE",
+        "name": "Global Government bonds (core)",
+        "assetClass": "bonds",
+        "role": "core",
+        "description_en": "Government-only global bonds; useful to separate credit risk from the bond core.",
+        "investmentFactors": {
+          "growth": 0,
+          "value": 0,
+          "quality": 0.7,
+          "smallCap": 0,
+          "income": 0.3
+        }
+      },
+      {
+        "id": "BD_GOV_SHORT_CORE",
+        "name": "Government bonds short duration (core)",
+        "assetClass": "bonds",
+        "role": "core",
+        "description_en": "Short-duration government bonds; stability and lower interest-rate sensitivity.",
+        "investmentFactors": {
+          "growth": 0,
+          "value": 0,
+          "quality": 0.8,
+          "smallCap": 0,
+          "income": 0.2
+        }
+      },
+      {
+        "id": "BD_GOV_INTERMEDIATE_OPT",
+        "name": "Government bonds intermediate duration (optional)",
+        "assetClass": "bonds",
+        "role": "optional",
+        "description_en": "Intermediate-duration government bonds; moderate interest-rate sensitivity.",
+        "investmentFactors": {
+          "growth": 0,
+          "value": 0,
+          "quality": 0.7,
+          "smallCap": 0,
+          "income": 0.3
+        }
+      },
+      {
+        "id": "BD_GOV_LONG_TILT",
+        "name": "Government bonds long duration (tilt)",
+        "assetClass": "bonds",
+        "role": "tilt",
+        "description_en": "Long-duration government bonds; high interest-rate sensitivity (duration tilt).",
+        "investmentFactors": {
+          "growth": 0,
+          "value": 0,
+          "quality": 0.6,
+          "smallCap": 0,
+          "income": 0.4
+        }
+      },
+      {
+        "id": "BD_CORP_IG_OPT",
+        "name": "Investment Grade corporate credit (optional/core)",
+        "assetClass": "bonds",
+        "role": "optional",
+        "description_en": "Investment-grade corporate bonds as a separate credit sleeve (core if no aggregate core is used).",
+        "investmentFactors": {
+          "growth": 0,
+          "value": 0,
+          "quality": 0.35,
+          "smallCap": 0,
+          "income": 0.65
+        }
+      },
+      {
+        "id": "BD_HIGH_YIELD_SAT",
+        "name": "High Yield credit (satellite)",
+        "assetClass": "bonds",
+        "role": "satellite",
+        "description_en": "Lower-quality corporate credit; higher credit risk; concentrated sleeve.",
+        "investmentFactors": {
+          "growth": 0.1,
+          "value": 0.15,
+          "quality": 0.05,
+          "smallCap": 0,
+          "income": 0.7
+        }
+      },
+      {
+        "id": "BD_EM_DEBT_SAT",
+        "name": "Emerging Market debt (satellite)",
+        "assetClass": "bonds",
+        "role": "satellite",
+        "description_en": "Emerging-market bonds; higher macro/credit/FX sensitivity; concentrated sleeve.",
+        "investmentFactors": {
+          "growth": 0.15,
+          "value": 0.15,
+          "quality": 0.05,
+          "smallCap": 0,
+          "income": 0.65
+        }
+      },
+      {
+        "id": "BD_INFLATION_LINKED_TILT",
+        "name": "Inflation-linked bonds (tilt)",
+        "assetClass": "bonds",
+        "role": "tilt",
+        "description_en": "Inflation-linked bonds (e.g., TIPS/linkers); inflation-hedge tilt sleeve.",
+        "investmentFactors": {
+          "growth": 0.05,
+          "value": 0.1,
+          "quality": 0.45,
+          "smallCap": 0,
+          "income": 0.4
+        }
+      },
+      {
+        "id": "CM_GOLD_OPT",
+        "name": "Gold (optional)",
+        "assetClass": "commodities",
+        "role": "optional",
+        "description_en": "Gold exposure (often via ETC); diversifier and risk-hedge sleeve.",
+        "investmentFactors": {
+          "growth": 0,
+          "value": 0.15,
+          "quality": 0.85,
+          "smallCap": 0,
+          "income": 0
+        }
+      },
+      {
+        "id": "CM_BROAD_OPT",
+        "name": "Broad commodities (optional)",
+        "assetClass": "commodities",
+        "role": "optional",
+        "description_en": "Diversified commodity basket; cyclical diversifier with inflation sensitivity.",
+        "investmentFactors": {
+          "growth": 0.2,
+          "value": 0.5,
+          "quality": 0.1,
+          "smallCap": 0,
+          "income": 0.2
+        }
+      },
+      {
+        "id": "HIGH_VOL_BETS",
+        "name": "High Volatility Bets",
+        "assetClass": "mixed",
+        "role": "bet",
+        "description_en": "Selected high-volatility products, ideas or instruments to be monitored separately from the core investable universe.",
+        "investmentFactors": {
+          "growth": 0.55,
+          "value": 0.05,
+          "quality": 0.05,
+          "smallCap": 0.2,
+          "income": 0.15
+        }
+      },
+      {
+        "id": "EQ_FACTOR_DIVIDEND_INCOME_TILT_OPT",
+        "name": "Dividend income factor (tilt)",
+        "assetClass": "equity",
+        "role": "tilt",
+        "description_en": "Equity dividend/income factor sleeve focused on companies with stronger dividend quality and income characteristics.",
+        "investmentFactors": {
+          "growth": 0.05,
+          "value": 0.15,
+          "quality": 0.45,
+          "smallCap": 0,
+          "income": 0.35
+        }
+      },
+      {
+        "id": "BD_US_AGG_OPT",
+        "name": "US Aggregate bonds (optional)",
+        "assetClass": "bonds",
+        "role": "optional",
+        "description_en": "Optional USD bond sleeve tracking broad US aggregate exposure across Treasuries, investment-grade credit and securitized bonds.",
+        "investmentFactors": {
+          "growth": 0,
+          "value": 0,
+          "quality": 0.55,
+          "smallCap": 0,
+          "income": 0.45
+        }
+      },
+      {
+        "id": "EQ_PACIFIC_EX_JAPAN_OPT",
+        "name": "Pacific ex-Japan (optional)",
+        "assetClass": "equity",
+        "role": "optional",
+        "description_en": "Regional developed Pacific equity sleeve excluding Japan; not a thematic exposure.",
+        "investmentFactors": {
+          "growth": 0.22,
+          "value": 0.25,
+          "quality": 0.2,
+          "smallCap": 0.08,
+          "income": 0.25
+        }
+      },
+      {
+        "id": "EQ_FACTOR_MOMENTUM_TILT_OPT",
+        "name": "Momentum factor (tilt)",
+        "assetClass": "equity",
+        "role": "tilt",
+        "description_en": "Systematic equity momentum tilt; follows positive price/fundamental trends and can be more cyclical than core equity.",
+        "investmentFactors": {
+          "growth": 0.45,
+          "value": 0.05,
+          "quality": 0.2,
+          "smallCap": 0.05,
+          "income": 0.25
+        }
+      },
+      {
+        "id": "ALT_CRYPTO_ETP_SAT",
+        "name": "Crypto ETPs (satellite)",
+        "assetClass": "alternatives",
+        "role": "satellite",
+        "description": "Bitcoin and crypto exchange-traded products used as high-volatility alternative satellite exposure, not as core portfolio exposure.",
+        "description_en": "Bitcoin and crypto exchange-traded products used as high-volatility alternative satellite exposure, not as core portfolio exposure.",
+        "investmentFactors": {
+          "growth": 0.7,
+          "value": 0.05,
+          "quality": 0.05,
+          "smallCap": 0.2,
+          "income": 0
+        }
+      }
+    ],
+    "investmentFactorsModel": "v1_category_profile_5f"
+  },
+  "assets": [
+    {
+      "_id": "CH0016999846",
+      "isin": "CH0016999846",
+      "symbol": "CSBGC7.SW",
+      "k": "ETF_BD",
+      "l": "iShares Swiss Domestic Government Bond 3-7 ETF (CH)",
+      "x": 2,
+      "yield": "distributing",
+      "quoteCurrency": "CHF",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "CHF-denominated Swiss domestic government bonds with 3-7 year maturity exposure; distributing share class.",
+      "searchableTerms": [
+        "intermedia",
+        "intermedio",
+        "intermedie",
+        "intermedi",
+        "svizzeri tre sette anni",
+        "confederazione svizzera",
+        "csbgc7"
+      ]
+    },
+    {
+      "_id": "CH0016999861",
+      "isin": "CH0016999861",
+      "symbol": "CSBGC0.SW",
+      "k": "ETF_BD",
+      "l": "iShares Swiss Domestic Government Bond 7-15 ETF (CH)",
+      "x": 4,
+      "yield": "distributing",
+      "quoteCurrency": "CHF",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "CHF-denominated Swiss domestic government bonds with 7-15 year maturity exposure; distributing share class.",
+      "searchableTerms": [
+        "lunga",
+        "lungo",
+        "lunghe",
+        "lunghi",
+        "ultralunga",
+        "ultralungo",
+        "svizzeri sette quindici anni",
+        "confederazione svizzera",
+        "csbgc0"
+      ]
+    },
+    {
+      "_id": "CH0038863350",
+      "isin": "CH0038863350",
+      "symbol": "NESN.SW",
+      "k": "STOCK",
+      "l": "Nestlé S.A.",
+      "x": 5,
+      "yield": "n/a",
+      "quoteCurrency": "CHF",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "Nestlé S.A.",
+      "d": "Single stock (large/mega-cap).",
+      "searchableTerms": [
+        "nestle",
+        "nesn"
+      ]
+    },
+    {
+      "_id": "CH0102530786",
+      "isin": "CH0102530786",
+      "symbol": "CSBGC3.SW",
+      "k": "ETF_BD",
+      "l": "iShares Swiss Domestic Government Bond 0-3 ETF (CH)",
+      "x": 1,
+      "yield": "distributing",
+      "quoteCurrency": "CHF",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "CHF-denominated Swiss domestic government bonds with 0-3 year maturity exposure; distributing share class.",
+      "searchableTerms": [
+        "breve",
+        "brevi",
+        "brevissimo",
+        "brevissimi",
+        "svizzeri zero tre anni",
+        "confederazione svizzera",
+        "csbgc3"
+      ]
+    },
+    {
+      "_id": "CH0104136285",
+      "isin": "CH0104136285",
+      "symbol": "CSGLDC.SW",
+      "k": "ETF_CM",
+      "l": "iShares Gold CHF Hedged ETF (CH)",
+      "x": 3,
+      "yield": "n/a",
+      "quoteCurrency": "CHF",
+      "hedged": true,
+      "hedgeTo": "CHF",
+      "provider": "iShares",
+      "d": "Physical gold spot-price exposure with the underlying USD currency hedged to CHF through monthly currency forwards.",
+      "searchableTerms": [
+        "oro",
+        "aurifero",
+        "gold",
+        "csgldc"
+      ],
+      "preferenceThemeIds": [
+        "gold"
+      ]
+    },
+    {
+      "_id": "CH0226976816",
+      "isin": "CH0226976816",
+      "symbol": "CHCORP.SW",
+      "k": "ETF_BD",
+      "l": "iShares Core CHF Corporate Bond ETF (CH)",
+      "x": 2,
+      "yield": "distributing",
+      "quoteCurrency": "CHF",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "CHF-denominated investment-grade corporate bond exposure; distributing share class.",
+      "searchableTerms": [
+        "societarie",
+        "societario",
+        "corporate",
+        "investment grade",
+        "chcorp"
+      ]
+    },
+    {
+      "_id": "CH1415798458",
+      "isin": "CH1415798458",
+      "symbol": "CHFON.SW",
+      "k": "ETF_MM",
+      "l": "UBS SARON SF ETF CHF acc",
+      "x": 1,
+      "yield": "accumulating",
+      "quoteCurrency": "CHF",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "UBS",
+      "d": "CHF money-market exposure linked to the SARON Index through synthetic replication; accumulating share class.",
+      "searchableTerms": [
+        "monetario",
+        "liquidità",
+        "overnight",
+        "parcheggio",
+        "saron",
+        "liquidità in franchi",
+        "monetario svizzero",
+        "chfon"
+      ]
+    },
+    {
+      "_id": "DE0007164600",
+      "isin": "DE0007164600",
+      "symbol": "SAP.XETRA",
+      "k": "STOCK",
+      "l": "SAP SE",
+      "x": 5,
+      "yield": "n/a",
+      "quoteCurrency": "EUR",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "SAP SE",
+      "d": "Single stock (large/mega-cap).",
+      "searchableTerms": [
+        "sap",
+        "software gestionale"
+      ]
+    },
+    {
+      "_id": "DK0062498333",
+      "isin": "DK0062498333",
+      "symbol": "NOVO-B.CO",
+      "k": "STOCK",
+      "l": "Novo Nordisk A/S (B)",
+      "x": 5,
+      "yield": "n/a",
+      "quoteCurrency": "DKK",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "Novo Nordisk A/S",
+      "d": "Single stock (large/mega-cap).",
+      "searchableTerms": [
+        "novo nordisk",
+        "novo",
+        "diabete",
+        "obesità",
+        "novo-b"
+      ]
+    },
+    {
+      "_id": "FR0000121014",
+      "isin": "FR0000121014",
+      "symbol": "MC.PA",
+      "k": "STOCK",
+      "l": "LVMH Moët Hennessy Louis Vuitton SE",
+      "x": 5,
+      "yield": "n/a",
+      "quoteCurrency": "EUR",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "LVMH SE",
+      "d": "Single stock (large/mega-cap).",
+      "searchableTerms": [
+        "lvmh",
+        "louis vuitton",
+        "moet hennessy",
+        "lusso"
+      ]
+    },
+    {
+      "_id": "FR0010510800",
+      "isin": "FR0010510800",
+      "symbol": "CSHD.LSE",
+      "k": "ETF_MM",
+      "l": "Amundi EUR Overnight Return UCITS ETF Acc",
+      "x": 1,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "Amundi",
+      "d": "This UCITS-regulated Exchange Traded Fund, the Amundi EUR Overnight Return UCITS ETF Acc, is tracks mirror the performance of its benchmark, the Solactive Euro Overnight Return Index.",
+      "searchableTerms": [
+        "monetario",
+        "liquidità",
+        "overnight",
+        "parcheggio",
+        "estr",
+        "liquidità in euro",
+        "monetario euro",
+        "cshd"
+      ]
+    },
+    {
+      "_id": "GB00BJYDH287",
+      "isin": "GB00BJYDH287",
+      "symbol": "BTCW.SW",
+      "k": "ETC",
+      "l": "WisdomTree Physical Bitcoin",
+      "x": 5,
+      "yield": "n/a",
+      "quoteCurrency": "CHF",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "WisdomTree",
+      "d": "Physically backed Bitcoin exchange-traded product providing direct exposure to the price of Bitcoin; no income distribution.",
+      "searchableTerms": [
+        "bitcoin",
+        "btc",
+        "criptovaluta bitcoin",
+        "crypto bitcoin",
+        "btcw"
+      ],
+      "preferenceThemeIds": [
+        "crypto_assets"
+      ]
+    },
+    {
+      "_id": "GB00BJYDH394",
+      "isin": "GB00BJYDH394",
+      "symbol": "ETHW.SW",
+      "k": "ETC",
+      "l": "WisdomTree Physical Ethereum",
+      "x": 5,
+      "yield": "n/a",
+      "quoteCurrency": "EUR",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "WisdomTree",
+      "d": "Physically backed Ethereum exchange-traded product; staking rewards are reflected in the coin entitlement and product value, with no cash distribution.",
+      "searchableTerms": [
+        "ethereum",
+        "ether",
+        "eth",
+        "criptovaluta ethereum",
+        "crypto ethereum",
+        "ethw"
+      ],
+      "preferenceThemeIds": [
+        "crypto_assets"
+      ]
+    },
+    {
+      "_id": "IE0004WPSAM9",
+      "isin": "IE0004WPSAM9",
+      "symbol": "ERCH.SW",
+      "k": "ETF_BD",
+      "l": "iShares € Ultrashort Bond UCITS ETF CHF Hedged (Acc)",
+      "x": 1,
+      "yield": "accumulating",
+      "quoteCurrency": "CHF",
+      "hedged": true,
+      "hedgeTo": "CHF",
+      "provider": "iShares",
+      "d": "Euro-denominated investment-grade ultrashort bonds hedged to CHF; accumulating share class.",
+      "searchableTerms": [
+        "ultrabreve",
+        "brevissimo",
+        "ultrashort",
+        "obbligazioni euro coperte in franchi",
+        "copertura chf",
+        "franco svizzero",
+        "erch"
+      ],
+      "classificationConfidence": "high",
+      "classificationSource": "official_product_documentation"
+    },
+    {
+      "_id": "IE0005POVJH8",
+      "isin": "IE0005POVJH8",
+      "symbol": "SWLH.LSE",
+      "k": "ETF_EQ",
+      "l": "State Street SPDR MSCI World GBP Hdg UCITS ETF (Dist)",
+      "x": 3,
+      "yield": "distributing",
+      "quoteCurrency": "GBP",
+      "hedged": true,
+      "hedgeTo": "GBP",
+      "provider": "SPDR",
+      "d": "Developed-market global equity exposure tracking the MSCI World 100% Hedged to GBP Index; distributing share class.",
+      "searchableTerms": [
+        "sviluppati",
+        "developed",
+        "msci world",
+        "swlh"
+      ]
+    },
+    {
+      "_id": "IE0006WW1TQ4",
+      "isin": "IE0006WW1TQ4",
+      "symbol": "EXUS.LSE",
+      "k": "ETF_EQ",
+      "l": "World ex-USA",
+      "x": 3,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "Xtrackers",
+      "d": "Developed Markets equity exposure excluding the US (MSCI World ex USA), UCITS ETF (USD share class, accumulating).",
+      "searchableTerms": [
+        "esclusi stati uniti",
+        "ex usa",
+        "esclusione stati uniti",
+        "exus"
+      ]
+    },
+    {
+      "_id": "IE0008F9FCT2",
+      "isin": "IE0008F9FCT2",
+      "symbol": "IEUC.SW",
+      "k": "ETF_EQ",
+      "l": "iShares Core MSCI Europe UCITS ETF CHF Hedged (Acc)",
+      "x": 3,
+      "yield": "accumulating",
+      "quoteCurrency": "CHF",
+      "hedged": true,
+      "hedgeTo": "CHF",
+      "provider": "iShares",
+      "d": "Developed European equity exposure tracking the MSCI Europe Index with currency exposure hedged to CHF; accumulating share class.",
+      "searchableTerms": [
+        "europei",
+        "europeo",
+        "europe",
+        "ieuc"
+      ]
+    },
+    {
+      "_id": "IE00098ZGGO6",
+      "isin": "IE00098ZGGO6",
+      "symbol": "IU0A.SW",
+      "k": "ETF_BD",
+      "l": "iShares $ Corp Bond 0-3Yr ESG SRI UCITS ETF USD (Acc)",
+      "x": 2,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "USD-denominated investment-grade corporate bonds with 0-3 year maturities and ESG SRI screening; accumulating share class.",
+      "searchableTerms": [
+        "societarie",
+        "societario",
+        "corporate",
+        "investment grade",
+        "iu0a"
+      ]
+    },
+    {
+      "_id": "IE000AK4O3W6",
+      "isin": "IE000AK4O3W6",
+      "symbol": "IE3E.XETRA",
+      "k": "ETF_BD",
+      "l": "€ Corp 0-3 ESG (Acc)",
+      "x": 2,
+      "yield": "accumulating",
+      "quoteCurrency": "EUR",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Euro-denominated corporate bonds 0–3 years, ESG SRI screened, accumulating share class.",
+      "searchableTerms": [
+        "societarie",
+        "societario",
+        "corporate",
+        "investment grade",
+        "corporate euro",
+        "credito esg",
+        "ie3e"
+      ]
+    },
+    {
+      "_id": "IE000D8FCSD8",
+      "isin": "IE000D8FCSD8",
+      "symbol": "IPRA.AS",
+      "k": "ETF_EQ",
+      "l": "Listed Private Equity",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Thematic equity: listed private equity companies (S&P Listed Private Equity Index), UCITS ETF.",
+      "searchableTerms": [
+        "private equity",
+        "capitale privato",
+        "ipra"
+      ],
+      "preferenceThemeIds": [
+        "private_equity"
+      ]
+    },
+    {
+      "_id": "IE000FSN19U2",
+      "isin": "IE000FSN19U2",
+      "symbol": "WEBH.XETRA",
+      "k": "ETF_EQ",
+      "l": "Amundi Core MSCI USA UCITS ETF Acc",
+      "x": 3,
+      "yield": "accumulating",
+      "quoteCurrency": "EUR",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "Amundi",
+      "d": "Broad US large- and mid-cap equity exposure tracking the MSCI USA Index; physically replicated, accumulating share class.",
+      "searchableTerms": [
+        "usa",
+        "statunitense",
+        "s&p 500",
+        "webh"
+      ]
+    },
+    {
+      "_id": "IE000M7V94E1",
+      "isin": "IE000M7V94E1",
+      "symbol": "NUCL.LSE",
+      "k": "ETF_EQ",
+      "l": "VanEck Uranium and Nuclear Technologies UCITS ETF",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "VanEck",
+      "d": "Global uranium mining and nuclear-energy infrastructure equity exposure tracking the MarketVector Global Uranium and Nuclear Energy Infrastructure Index; physically replicated, accumulating share class.",
+      "searchableTerms": [
+        "uranio",
+        "nucleare",
+        "atomica",
+        "nuclear",
+        "uranium",
+        "nucl"
+      ],
+      "preferenceThemeIds": [
+        "nuclear_uranium"
+      ]
+    },
+    {
+      "_id": "IE000QVOGR82",
+      "isin": "IE000QVOGR82",
+      "symbol": "USDO.LSE",
+      "k": "ETF_MM",
+      "l": "UBS USD Overnight Rate SF UCITS ETF USD acc",
+      "x": 1,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "UBS",
+      "d": "USD money-market exposure tracking the Solactive SOFR Daily Total Return Index through synthetic swap replication; accumulating share class.",
+      "searchableTerms": [
+        "monetario",
+        "liquidità",
+        "overnight",
+        "parcheggio",
+        "sofr",
+        "liquidità in dollari",
+        "monetario statunitense",
+        "usdo"
+      ]
+    },
+    {
+      "_id": "IE000RHYOR04",
+      "isin": "IE000RHYOR04",
+      "symbol": "ERNX.XETRA",
+      "k": "ETF_BD",
+      "l": "EUR Ultrashort (Acc)",
+      "x": 1,
+      "yield": "accumulating",
+      "quoteCurrency": "EUR",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Ultra-short EUR bond sleeve (cash-like, but not cash).",
+      "searchableTerms": [
+        "ultrabreve",
+        "brevissimo",
+        "ultrashort",
+        "ernx"
+      ]
+    },
+    {
+      "_id": "IE000U9ODG19",
+      "isin": "IE000U9ODG19",
+      "symbol": "5J50.XETRA",
+      "k": "ETF_EQ",
+      "l": "iShares Global Aerospace & Defence UCITS ETF USD (Acc)",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "EUR",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Developed-market equity exposure to aerospace and defence companies tracking the S&P Developed BMI Select Aerospace & Defence Capped Index; accumulating share class.",
+      "searchableTerms": [
+        "difesa",
+        "aerospazio",
+        "aerospaziale",
+        "militare",
+        "defence",
+        "defense",
+        "aerospace",
+        "5j50"
+      ],
+      "preferenceThemeIds": [
+        "defense_aerospace"
+      ]
+    },
+    {
+      "_id": "IE000WNEYKM1",
+      "isin": "IE000WNEYKM1",
+      "symbol": "GBPO.LSE",
+      "k": "ETF_MM",
+      "l": "UBS GBP Overnight Rate SF UCITS ETF GBP acc",
+      "x": 1,
+      "yield": "accumulating",
+      "quoteCurrency": "GBP",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "UBS",
+      "d": "GBP money-market exposure tracking the Solactive SONIA Daily Total Return Index through synthetic swap replication; accumulating share class.",
+      "searchableTerms": [
+        "monetario",
+        "liquidità",
+        "overnight",
+        "parcheggio",
+        "sonia",
+        "liquidità in sterline",
+        "monetario britannico",
+        "gbpo"
+      ]
+    },
+    {
+      "_id": "IE000YU9K6K2",
+      "isin": "IE000YU9K6K2",
+      "symbol": "JEDI.XETRA",
+      "k": "ETF_EQ",
+      "l": "VanEck Space Innovators UCITS ETF",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "EUR",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "VanEck",
+      "d": "Global thematic equity exposure to companies deriving significant revenues from the space industry, tracking the MarketVector Global Space Industry Screened Index; accumulating share class.",
+      "searchableTerms": [
+        "spazio",
+        "spaziale",
+        "space economy",
+        "space industry",
+        "jedi"
+      ],
+      "preferenceThemeIds": [
+        "space_economy"
+      ]
+    },
+    {
+      "_id": "IE00B00FV011",
+      "isin": "IE00B00FV011",
+      "symbol": "SLXX.LSE",
+      "k": "ETF_BD",
+      "l": "iShares Core £ Corp Bond UCITS ETF GBP (Dist)",
+      "x": 2,
+      "yield": "distributing",
+      "quoteCurrency": "GBP",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Sterling-denominated investment-grade corporate bond exposure; distributing share class.",
+      "searchableTerms": [
+        "societarie",
+        "societario",
+        "corporate",
+        "investment grade",
+        "slxx"
+      ]
+    },
+    {
+      "_id": "IE00B0M62X26",
+      "isin": "IE00B0M62X26",
+      "symbol": "IBCI.XETRA",
+      "k": "ETF_BD",
+      "l": "€ Inflation-Linked",
+      "x": 2,
+      "yield": "accumulating",
+      "quoteCurrency": "EUR",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Euro area inflation-linked government bonds (Bloomberg Euro Government Inflation-Linked Bond Index).",
+      "searchableTerms": [
+        "inflazione",
+        "inflation linked",
+        "inflazione eurozona",
+        "obbligazioni reali euro",
+        "ibci"
+      ]
+    },
+    {
+      "_id": "IE00B14X4S71",
+      "isin": "IE00B14X4S71",
+      "symbol": "IDBT.LSE",
+      "k": "ETF_BD",
+      "l": "iShares $ Treasury Bond 1-3yr UCITS ETF",
+      "x": 1,
+      "yield": "distributing",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "This exchange-traded fund (ETF) tracks the performance of a specific market index, which is entirely comprised of US dollar-denominated government debt securities issued by the U.S.",
+      "searchableTerms": [
+        "breve",
+        "brevi",
+        "brevissimo",
+        "brevissimi",
+        "treasury uno tre anni",
+        "idbt"
+      ]
+    },
+    {
+      "_id": "IE00B1FZS350",
+      "isin": "IE00B1FZS350",
+      "symbol": "IDWP.LSE",
+      "k": "ETF_EQ",
+      "l": "Dev REIT",
+      "x": 4,
+      "yield": "distributing",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Developed Markets listed real estate / REITs (property yield equity sleeve).",
+      "searchableTerms": [
+        "immobiliare",
+        "immobiliari",
+        "property",
+        "reit",
+        "idwp"
+      ],
+      "preferenceThemeIds": [
+        "real_estate"
+      ]
+    },
+    {
+      "_id": "IE00B1FZS467",
+      "isin": "IE00B1FZS467",
+      "symbol": "IDIN.LSE",
+      "k": "ETF_EQ",
+      "l": "iShares Global Infrastructure UCITS ETF",
+      "x": 4,
+      "yield": "distributing",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "This Fund tracks the performance of an index comprising global infrastructure companies from both developed and emerging markets.",
+      "searchableTerms": [
+        "infrastrutture",
+        "infrastructure",
+        "idin"
+      ],
+      "preferenceThemeIds": [
+        "infrastructure"
+      ]
+    },
+    {
+      "_id": "IE00B1FZS681",
+      "isin": "IE00B1FZS681",
+      "symbol": "IBCN.XETRA",
+      "k": "ETF_BD",
+      "l": "iShares Euro Government Bond 3-5yr UCITS ETF",
+      "x": 2,
+      "yield": "distributing",
+      "quoteCurrency": "EUR",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Euro-denominated EMU government bonds with 3-5 year maturity exposure tracking Bloomberg Euro Government Bond 5.",
+      "searchableTerms": [
+        "intermedia",
+        "intermedio",
+        "intermedie",
+        "intermedi",
+        "eurozona tre cinque anni",
+        "ibcn"
+      ]
+    },
+    {
+      "_id": "IE00B1FZS798",
+      "isin": "IE00B1FZS798",
+      "symbol": "IDTM.LSE",
+      "k": "ETF_BD",
+      "l": "iShares $ Treasury Bond 7-10yr UCITS ETF USD Dist",
+      "x": 2,
+      "yield": "distributing",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "US Treasury bonds with 7-10 year maturity exposure, tracking the ICE US Treasury 7-10 Year Bond Index; distributing share class.",
+      "searchableTerms": [
+        "intermedia",
+        "intermedio",
+        "intermedie",
+        "intermedi",
+        "treasury sette dieci anni",
+        "idtm"
+      ]
+    },
+    {
+      "_id": "IE00B1FZS913",
+      "isin": "IE00B1FZS913",
+      "symbol": "IBCL.XETRA",
+      "k": "ETF_BD",
+      "l": "iShares € Govt Bond 15-30yr UCITS ETF EUR (Dist)",
+      "x": 4,
+      "yield": "distributing",
+      "quoteCurrency": "EUR",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Eurozone investment-grade government bonds with 15-30 year maturity exposure; distributing share class.",
+      "searchableTerms": [
+        "lunga",
+        "lungo",
+        "lunghe",
+        "lunghi",
+        "ultralunga",
+        "ultralungo",
+        "eurozona quindici trentanni",
+        "ibcl"
+      ]
+    },
+    {
+      "_id": "IE00B1FZSB30",
+      "isin": "IE00B1FZSB30",
+      "symbol": "IGLT.LSE",
+      "k": "ETF_BD",
+      "l": "iShares Core UK Gilts UCITS ETF GBP (Dist)",
+      "x": 2,
+      "yield": "distributing",
+      "quoteCurrency": "GBP",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Sterling-denominated UK government bonds across the maturity curve with intermediate effective duration; distributing share class.",
+      "searchableTerms": [
+        "intermedia",
+        "intermedio",
+        "intermedie",
+        "intermedi",
+        "gilt britannici",
+        "iglt"
+      ]
+    },
+    {
+      "_id": "IE00B1FZSC47",
+      "isin": "IE00B1FZSC47",
+      "symbol": "IDTP.LSE",
+      "k": "ETF_BD",
+      "l": "$ TIPS",
+      "x": 2,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "US inflation-linked government bonds (TIPS).",
+      "searchableTerms": [
+        "inflazione",
+        "inflation linked",
+        "tips americani",
+        "inflazione stati uniti",
+        "idtp"
+      ]
+    },
+    {
+      "_id": "IE00B1FZSD53",
+      "isin": "IE00B1FZSD53",
+      "symbol": "INXG.LSE",
+      "k": "ETF_BD",
+      "l": "iShares £ Index-Linked Gilts UCITS ETF GBP (Dist)",
+      "x": 2,
+      "yield": "distributing",
+      "quoteCurrency": "GBP",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Sterling-denominated UK inflation-linked government bonds; distributing share class.",
+      "searchableTerms": [
+        "inflazione",
+        "inflation linked",
+        "gilt indicizzati",
+        "inflazione regno unito",
+        "inxg"
+      ]
+    },
+    {
+      "_id": "IE00B1TXK627",
+      "isin": "IE00B1TXK627",
+      "symbol": "DH2O.LSE",
+      "k": "ETF_EQ",
+      "l": "Global Water",
+      "x": 4,
+      "yield": "distributing",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Thematic: companies involved in water utilities, treatment, equipment and infrastructure.",
+      "searchableTerms": [
+        "acqua",
+        "risorse idriche",
+        "trattamento acqua",
+        "water infrastructure",
+        "dh2o"
+      ],
+      "preferenceThemeIds": [
+        "water"
+      ]
+    },
+    {
+      "_id": "IE00B1XNHC34",
+      "isin": "IE00B1XNHC34",
+      "symbol": "INRG.SW",
+      "k": "ETF_EQ",
+      "l": "Global Clean Energy",
+      "x": 4,
+      "yield": "distributing",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Thematic equity: global clean energy producers & suppliers (UCITS ETF).",
+      "searchableTerms": [
+        "rinnovabili",
+        "fotovoltaico",
+        "eolico",
+        "decarbonizzazione",
+        "clean energy",
+        "inrg"
+      ],
+      "preferenceThemeIds": [
+        "clean_energy"
+      ]
+    },
+    {
+      "_id": "IE00B2NPKV68",
+      "isin": "IE00B2NPKV68",
+      "symbol": "IEMB.LSE",
+      "k": "ETF_BD",
+      "l": "iShares J.P. Morgan $ EM Bond UCITS ETF",
+      "x": 4,
+      "yield": "distributing",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "The Fund is designed to mirror the investment returns of an underlying benchmark. This benchmark is comprised of US dollar-denominated debt securities issued by developing nations.",
+      "searchableTerms": [
+        "debito emergente",
+        "debito dei paesi emergenti",
+        "emerging market debt",
+        "debito sovrano emergente",
+        "jpm emerging market bonds",
+        "iemb"
+      ]
+    },
+    {
+      "_id": "IE00B3F81R35",
+      "isin": "IE00B3F81R35",
+      "symbol": "EUN5.XETRA",
+      "k": "ETF_BD",
+      "l": "iShares Core € Corp Bond UCITS ETF EUR (Dist)",
+      "x": 2,
+      "yield": "distributing",
+      "quoteCurrency": "EUR",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Euro-denominated investment-grade corporate bonds tracking the Bloomberg Euro Corporate Bond Index; distributing share class.",
+      "searchableTerms": [
+        "societarie",
+        "societario",
+        "corporate",
+        "investment grade",
+        "eun5"
+      ]
+    },
+    {
+      "_id": "IE00B3VTMJ91",
+      "isin": "IE00B3VTMJ91",
+      "symbol": "CSBGE3.SW",
+      "k": "ETF_BD",
+      "l": "€ Gov 1-3 Acc",
+      "x": 1,
+      "yield": "accumulating",
+      "quoteCurrency": "EUR",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Euro area government bonds, short duration (1–3 years).",
+      "searchableTerms": [
+        "breve",
+        "brevi",
+        "brevissimo",
+        "brevissimi",
+        "eurozona uno tre anni",
+        "csbge3"
+      ]
+    },
+    {
+      "_id": "IE00B3VTN290",
+      "isin": "IE00B3VTN290",
+      "symbol": "SXRQ.XETRA",
+      "k": "ETF_BD",
+      "l": "iShares € Govt Bond 7-10yr UCITS ETF EUR (Acc)",
+      "x": 2,
+      "yield": "accumulating",
+      "quoteCurrency": "EUR",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Eurozone investment-grade government bonds with 7-10 year maturity exposure; accumulating share class.",
+      "searchableTerms": [
+        "intermedia",
+        "intermedio",
+        "intermedie",
+        "intermedi",
+        "eurozona sette dieci anni",
+        "sxrq"
+      ]
+    },
+    {
+      "_id": "IE00B3VWM098",
+      "isin": "IE00B3VWM098",
+      "symbol": "CUSS.LSE",
+      "k": "ETF_EQ",
+      "l": "USA Small Cap",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "US small-cap equities (MSCI USA Small Cap ESG Enhanced CTB Index), accumulating share class.",
+      "searchableTerms": [
+        "piccole capitalizzazioni",
+        "bassa capitalizzazione",
+        "small cap",
+        "small cap usa",
+        "statunitensi small cap",
+        "cuss"
+      ]
+    },
+    {
+      "_id": "IE00B3VWMM18",
+      "isin": "IE00B3VWMM18",
+      "symbol": "SXRJ.XETRA",
+      "k": "ETF_EQ",
+      "l": "EMU Small Cap",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "EUR",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Euro area small-cap equities (MSCI EMU Small Cap), accumulating share class.",
+      "searchableTerms": [
+        "piccole capitalizzazioni",
+        "bassa capitalizzazione",
+        "small cap",
+        "small cap eurozona",
+        "sxrj"
+      ]
+    },
+    {
+      "_id": "IE00B3VWN393",
+      "isin": "IE00B3VWN393",
+      "symbol": "SXRL.XETRA",
+      "k": "ETF_BD",
+      "l": "iShares $ Treasury Bond 3-7yr UCITS ETF USD (Acc)",
+      "x": 2,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "USD-denominated US Treasury bonds with 3-7 year maturity exposure; accumulating share class.",
+      "searchableTerms": [
+        "intermedia",
+        "intermedio",
+        "intermedie",
+        "intermedi",
+        "treasury tre sette anni",
+        "sxrl"
+      ]
+    },
+    {
+      "_id": "IE00B3YLTY66",
+      "isin": "IE00B3YLTY66",
+      "symbol": "IMID.LSE",
+      "k": "ETF_EQ",
+      "l": "ACWI IMI",
+      "x": 3,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "SPDR",
+      "d": "Global equity exposure incl. developed + emerging + small caps (MSCI ACWI IMI).",
+      "searchableTerms": [
+        "mondiale",
+        "acwi",
+        "all country",
+        "imid"
+      ]
+    },
+    {
+      "_id": "IE00B42Z5J44",
+      "isin": "IE00B42Z5J44",
+      "symbol": "IJPE.SW",
+      "k": "ETF_EQ",
+      "l": "iShares MSCI Japan EUR Hedged UCITS ETF (Acc)",
+      "x": 3,
+      "yield": "accumulating",
+      "quoteCurrency": "EUR",
+      "hedged": true,
+      "hedgeTo": "EUR",
+      "provider": "iShares",
+      "d": "Japanese equity exposure with JPY currency risk hedged to EUR on a monthly basis; accumulating share class.",
+      "searchableTerms": [
+        "giappone",
+        "giapponese",
+        "japan",
+        "ijpe"
+      ]
+    },
+    {
+      "_id": "IE00B441G979",
+      "isin": "IE00B441G979",
+      "symbol": "IWDE.SW",
+      "k": "ETF_EQ",
+      "l": "iShares MSCI World EUR Hedged UCITS ETF (Acc)",
+      "x": 3,
+      "yield": "accumulating",
+      "quoteCurrency": "EUR",
+      "hedged": true,
+      "hedgeTo": "EUR",
+      "provider": "iShares",
+      "d": "Developed-market global equity exposure with index currency exposures hedged to EUR on a monthly basis; accumulating share class.",
+      "searchableTerms": [
+        "sviluppati",
+        "developed",
+        "msci world",
+        "iwde"
+      ]
+    },
+    {
+      "_id": "IE00B4K48X80",
+      "isin": "IE00B4K48X80",
+      "symbol": "EUNK.XETRA",
+      "k": "ETF_EQ",
+      "l": "Europe",
+      "x": 3,
+      "yield": "accumulating",
+      "quoteCurrency": "EUR",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Developed Europe equity (MSCI Europe).",
+      "searchableTerms": [
+        "europei",
+        "europeo",
+        "europe",
+        "eunk"
+      ]
+    },
+    {
+      "_id": "IE00B4L5Y983",
+      "isin": "IE00B4L5Y983",
+      "symbol": "IWDA.LSE",
+      "k": "ETF_EQ",
+      "l": "World Dev",
+      "x": 3,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Developed Markets global equity (MSCI World).",
+      "searchableTerms": [
+        "sviluppati",
+        "developed",
+        "msci world",
+        "iwda"
+      ]
+    },
+    {
+      "_id": "IE00B4L5YC18",
+      "isin": "IE00B4L5YC18",
+      "symbol": "IEMA.LSE",
+      "k": "ETF_EQ",
+      "l": "iShares MSCI EM UCITS ETF USD (Acc)",
+      "x": 3,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "The core aim of this fund is to emulate the financial trajectory of a particular market index. This index comprises various enterprises situated in nascent global economies.",
+      "searchableTerms": [
+        "emergenti",
+        "emerging",
+        "iema"
+      ]
+    },
+    {
+      "_id": "IE00B4L5YX21",
+      "isin": "IE00B4L5YX21",
+      "symbol": "IJPA.LSE",
+      "k": "ETF_EQ",
+      "l": "Japan IMI",
+      "x": 3,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Japan equity across large/mid/small caps (MSCI Japan IMI).",
+      "searchableTerms": [
+        "giappone",
+        "giapponese",
+        "japan",
+        "ijpa"
+      ]
+    },
+    {
+      "_id": "IE00B4ND3602",
+      "isin": "IE00B4ND3602",
+      "symbol": "IGLN.LSE",
+      "k": "ETC",
+      "l": "iShares Physical Gold ETC",
+      "x": 3,
+      "yield": "n/a",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "The iShares Physical Gold ETC exclusively holds bullion that meets the rigorous Good Delivery standards established by The London Bullion Market Association (LBMA).",
+      "searchableTerms": [
+        "oro",
+        "aurifero",
+        "gold",
+        "igln"
+      ],
+      "preferenceThemeIds": [
+        "gold"
+      ]
+    },
+    {
+      "_id": "IE00B4WXJK79",
+      "isin": "IE00B4WXJK79",
+      "symbol": "IGLS.LSE",
+      "k": "ETF_BD",
+      "l": "iShares UK Gilts 0-5yr UCITS ETF GBP Dist",
+      "x": 1,
+      "yield": "distributing",
+      "quoteCurrency": "GBP",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "UK government bonds with up to five years to maturity, tracking the FTSE Actuaries UK Conventional Gilts up to 5 Years Index; distributing share class.",
+      "searchableTerms": [
+        "breve",
+        "brevi",
+        "brevissimo",
+        "brevissimi",
+        "gilt britannici zero cinque anni",
+        "igls"
+      ]
+    },
+    {
+      "_id": "IE00B4X9L533",
+      "isin": "IE00B4X9L533",
+      "symbol": "HMWD.LSE",
+      "k": "ETF_EQ",
+      "l": "HSBC MSCI World UCITS ETF USD",
+      "x": 3,
+      "yield": "distributing",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "HSBC",
+      "d": "The core objective of this Fund is to replicate, with the highest possible accuracy, the financial performance of the MSCI World Index.",
+      "searchableTerms": [
+        "sviluppati",
+        "developed",
+        "msci world",
+        "hmwd"
+      ]
+    },
+    {
+      "_id": "IE00B52MJY50",
+      "isin": "IE00B52MJY50",
+      "symbol": "CPXJ.LSE",
+      "k": "ETF_EQ",
+      "l": "Pacific ex-Japan",
+      "x": 3,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Developed Asia-Pacific equity excluding Japan (MSCI Pacific ex-Japan).",
+      "searchableTerms": [
+        "pacifico",
+        "pacific",
+        "asia pacifico",
+        "cpxj"
+      ]
+    },
+    {
+      "_id": "IE00B539F030",
+      "isin": "IE00B539F030",
+      "symbol": "CSUK.SW",
+      "k": "ETF_EQ",
+      "l": "iShares MSCI UK UCITS ETF",
+      "x": 3,
+      "yield": "accumulating",
+      "quoteCurrency": "GBP",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "This investment vehicle is designed to replicate the performance of a market benchmark comprised of companies based in the United Kingdom.",
+      "searchableTerms": [
+        "domestico",
+        "home bias",
+        "regno unito",
+        "britannico",
+        "britanniche",
+        "csuk"
+      ]
+    },
+    {
+      "_id": "IE00B53SZB19",
+      "isin": "IE00B53SZB19",
+      "symbol": "CNDX.LSE",
+      "k": "ETF_EQ",
+      "l": "Nasdaq 100",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "US Tech & Innovation: top 100 non-financial companies listed on Nasdaq (Nasdaq-100).",
+      "searchableTerms": [
+        "nasdaq",
+        "nasdaq cento",
+        "growth statunitense",
+        "cndx"
+      ]
+    },
+    {
+      "_id": "IE00B579F325",
+      "isin": "IE00B579F325",
+      "symbol": "SGLD.LSE",
+      "k": "ETC",
+      "l": "Gold",
+      "x": 3,
+      "yield": "n/a",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "Invesco",
+      "d": "Physical gold ETC.",
+      "searchableTerms": [
+        "oro",
+        "aurifero",
+        "gold",
+        "sgld"
+      ],
+      "preferenceThemeIds": [
+        "gold"
+      ]
+    },
+    {
+      "_id": "IE00B5BMR087",
+      "isin": "IE00B5BMR087",
+      "symbol": "CSPX.LSE",
+      "k": "ETF_EQ",
+      "l": "S&P 500",
+      "x": 3,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "US large-cap equity (S&P 500).",
+      "searchableTerms": [
+        "usa",
+        "statunitense",
+        "s&p 500",
+        "cspx"
+      ]
+    },
+    {
+      "_id": "IE00B6YX5C33",
+      "isin": "IE00B6YX5C33",
+      "symbol": "SPY5.LSE",
+      "k": "ETF_EQ",
+      "l": "State Street SPDR S&P 500 UCITS ETF",
+      "x": 3,
+      "yield": "distributing",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "SPDR",
+      "d": "The objective of the Fund is to track the U.S. equity market performance of large cap equity securities.",
+      "searchableTerms": [
+        "usa",
+        "statunitense",
+        "s&p 500",
+        "spy5"
+      ]
+    },
+    {
+      "_id": "IE00B6YX5L24",
+      "isin": "IE00B6YX5L24",
+      "symbol": "GLTL.LSE",
+      "k": "ETF_BD",
+      "l": "State Street SPDR Bloomberg 15+ Year Gilt UCITS ETF (Dist)",
+      "x": 4,
+      "yield": "distributing",
+      "quoteCurrency": "GBP",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "SPDR",
+      "d": "Sterling-denominated UK government bonds with remaining maturities above 15 years; distributing share class.",
+      "searchableTerms": [
+        "lunga",
+        "lungo",
+        "lunghe",
+        "lunghi",
+        "ultralunga",
+        "ultralungo",
+        "gilt britannici quindici anni",
+        "gltl"
+      ]
+    },
+    {
+      "_id": "IE00B8BVCK12",
+      "isin": "IE00B8BVCK12",
+      "symbol": "IWDC.SW",
+      "k": "ETF_EQ",
+      "l": "World Dev CHF-H",
+      "x": 3,
+      "yield": "accumulating",
+      "quoteCurrency": "CHF",
+      "hedged": true,
+      "hedgeTo": "CHF",
+      "provider": "iShares",
+      "d": "Developed Markets equity (MSCI World) with monthly currency hedging back to CHF.",
+      "searchableTerms": [
+        "sviluppati",
+        "developed",
+        "msci world",
+        "iwdc"
+      ]
+    },
+    {
+      "_id": "IE00B8FHGS14",
+      "isin": "IE00B8FHGS14",
+      "symbol": "MVOL.LSE",
+      "k": "ETF_EQ",
+      "l": "World MinVol",
+      "x": 3,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Developed Markets global minimum-volatility factor (MSCI World Min Vol).",
+      "searchableTerms": [
+        "minvol",
+        "volatilità minima",
+        "minimum volatility",
+        "mvol"
+      ]
+    },
+    {
+      "_id": "IE00B8J37J31",
+      "isin": "IE00B8J37J31",
+      "symbol": "IJPC.SW",
+      "k": "ETF_EQ",
+      "l": "iShares MSCI Japan CHF Hedged UCITS ETF (Acc)",
+      "x": 3,
+      "yield": "accumulating",
+      "quoteCurrency": "CHF",
+      "hedged": true,
+      "hedgeTo": "CHF",
+      "provider": "iShares",
+      "d": "Japanese equity exposure with JPY currency risk hedged to CHF on a monthly basis; accumulating share class.",
+      "searchableTerms": [
+        "giappone",
+        "giapponese",
+        "japan",
+        "ijpc"
+      ]
+    },
+    {
+      "_id": "IE00B8KQFS66",
+      "isin": "IE00B8KQFS66",
+      "symbol": "GHYS.LSE",
+      "k": "ETF_BD",
+      "l": "iShares Global High Yield Corp Bond GBP Hedged UCITS ETF (Dist)",
+      "x": 4,
+      "yield": "distributing",
+      "quoteCurrency": "GBP",
+      "hedged": true,
+      "hedgeTo": "GBP",
+      "provider": "iShares",
+      "d": "Developed-market global high-yield corporate bonds hedged to GBP; distributing share class.",
+      "searchableTerms": [
+        "alto rendimento",
+        "high yield",
+        "speculativo",
+        "ghys"
+      ]
+    },
+    {
+      "_id": "IE00B988C465",
+      "isin": "IE00B988C465",
+      "symbol": "GHYC.SW",
+      "k": "ETF_BD",
+      "l": "iShares Global High Yield Corp Bond CHF Hedged UCITS ETF Dist",
+      "x": 4,
+      "yield": "distributing",
+      "quoteCurrency": "CHF",
+      "hedged": true,
+      "hedgeTo": "CHF",
+      "provider": "iShares",
+      "d": "Developed-market high-yield corporate bonds, hedged to CHF through monthly currency forwards; distributing share class.",
+      "searchableTerms": [
+        "alto rendimento",
+        "high yield",
+        "speculativo",
+        "ghyc"
+      ]
+    },
+    {
+      "_id": "IE00B9M6RS56",
+      "isin": "IE00B9M6RS56",
+      "symbol": "EMBE.LSE",
+      "k": "ETF_BD",
+      "l": "iShares J.P. Morgan $ EM Bond EUR Hedged UCITS ETF (Dist)",
+      "x": 4,
+      "yield": "distributing",
+      "quoteCurrency": "EUR",
+      "hedged": true,
+      "hedgeTo": "EUR",
+      "provider": "iShares",
+      "d": "USD-denominated emerging-market sovereign and quasi-sovereign bonds, currency-hedged to EUR; distributing share class.",
+      "searchableTerms": [
+        "debito emergente",
+        "debito dei paesi emergenti",
+        "emerging market debt",
+        "debito emergente coperto in euro",
+        "emerging debt euro hedged",
+        "embe"
+      ]
+    },
+    {
+      "_id": "IE00B9M6SJ31",
+      "isin": "IE00B9M6SJ31",
+      "symbol": "IBCQ.XETRA",
+      "k": "ETF_BD",
+      "l": "Global Corp EUR-H (Dist)",
+      "x": 2,
+      "yield": "distributing",
+      "quoteCurrency": "EUR",
+      "hedged": true,
+      "hedgeTo": "EUR",
+      "provider": "iShares",
+      "d": "Global investment-grade corporate bonds, currency-hedged to EUR (Bloomberg Global Aggregate Corporate EUR Hedged).",
+      "searchableTerms": [
+        "societarie",
+        "societario",
+        "corporate",
+        "investment grade",
+        "ibcq"
+      ]
+    },
+    {
+      "_id": "IE00BCRY6227",
+      "isin": "IE00BCRY6227",
+      "symbol": "ERND.LSE",
+      "k": "ETF_BD",
+      "l": "iShares $ Ultrashort Bond UCITS ETF USD (Dist)",
+      "x": 1,
+      "yield": "distributing",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "USD-denominated investment-grade corporate bonds with ultra-short maturity exposure; distributing share class.",
+      "searchableTerms": [
+        "ultrabreve",
+        "brevissimo",
+        "ultrashort",
+        "ernd"
+      ]
+    },
+    {
+      "_id": "IE00BCRY6441",
+      "isin": "IE00BCRY6441",
+      "symbol": "ERNS.LSE",
+      "k": "ETF_BD",
+      "l": "iShares £ Ultrashort Bond UCITS ETF GBP (Dist)",
+      "x": 1,
+      "yield": "distributing",
+      "quoteCurrency": "GBP",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Sterling-denominated investment-grade corporate and quasi-government bonds with ultra-short maturity exposure; distributing share class.",
+      "searchableTerms": [
+        "ultrabreve",
+        "brevissimo",
+        "ultrashort",
+        "erns"
+      ]
+    },
+    {
+      "_id": "IE00BCRY6557",
+      "isin": "IE00BCRY6557",
+      "symbol": "IS3M.XETRA",
+      "k": "ETF_BD",
+      "l": "€ Ultrashort Bond",
+      "x": 1,
+      "yield": "distributing",
+      "quoteCurrency": "EUR",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Ultra-short EUR bonds (cash-like, but still bond risk) — optional sleeve.",
+      "searchableTerms": [
+        "ultrabreve",
+        "brevissimo",
+        "ultrashort",
+        "is3m"
+      ]
+    },
+    {
+      "_id": "IE00BD1JRY91",
+      "isin": "IE00BD1JRY91",
+      "symbol": "AGGS.SW",
+      "k": "ETF_BD",
+      "l": "iShares Core Global Aggregate Bond UCITS ETF CHF Hedged (Acc)",
+      "x": 2,
+      "yield": "accumulating",
+      "quoteCurrency": "CHF",
+      "hedged": true,
+      "hedgeTo": "CHF",
+      "provider": "iShares",
+      "d": "Global investment-grade aggregate bond exposure hedged to CHF; accumulating share class.",
+      "searchableTerms": [
+        "aggregato",
+        "aggregate",
+        "aggs"
+      ]
+    },
+    {
+      "_id": "IE00BD8PGZ49",
+      "isin": "IE00BD8PGZ49",
+      "symbol": "IUSV.XETRA",
+      "k": "ETF_BD",
+      "l": "$ Tsy 20+yr",
+      "x": 4,
+      "yield": "distributing",
+      "quoteCurrency": "EUR",
+      "hedged": true,
+      "hedgeTo": "EUR",
+      "provider": "iShares",
+      "d": "Long-duration US Treasury bonds (20+ years) — iShares $ Treasury Bond 20+yr UCITS ETF USD (EUR-hedged dist).",
+      "searchableTerms": [
+        "lunga",
+        "lungo",
+        "lunghe",
+        "lunghi",
+        "ultralunga",
+        "ultralungo",
+        "treasury ventennali",
+        "lunghissimi usa",
+        "iusv"
+      ]
+    },
+    {
+      "_id": "IE00BDBRDM35",
+      "isin": "IE00BDBRDM35",
+      "symbol": "EUNA.XETRA",
+      "k": "ETF_BD",
+      "l": "Global Agg EUR-H",
+      "x": 2,
+      "yield": "accumulating",
+      "quoteCurrency": "EUR",
+      "hedged": true,
+      "hedgeTo": "EUR",
+      "provider": "iShares",
+      "d": "Global aggregate bonds (government + investment grade credit), currency-hedged to EUR.",
+      "searchableTerms": [
+        "aggregato",
+        "aggregate",
+        "euna"
+      ]
+    },
+    {
+      "_id": "IE00BDFK3H31",
+      "isin": "IE00BDFK3H31",
+      "symbol": "IGLH.LSE",
+      "k": "ETF_BD",
+      "l": "Global Govt GBP-H (Dist)",
+      "x": 2,
+      "yield": "distributing",
+      "quoteCurrency": "GBP",
+      "hedged": true,
+      "hedgeTo": "GBP",
+      "provider": "iShares",
+      "d": "Global government bonds (FTSE G7 Government Bond Index), currency-hedged to GBP (GBP-hedged distributing share class).",
+      "searchableTerms": [
+        "multipaese",
+        "iglh"
+      ]
+    },
+    {
+      "_id": "IE00BDFL4P12",
+      "isin": "IE00BDFL4P12",
+      "symbol": "ICOM.LSE",
+      "k": "ETF_CM",
+      "l": "Commodities",
+      "x": 3,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Broad commodities exposure via swap-based UCITS ETF.",
+      "searchableTerms": [
+        "paniere",
+        "materie prime",
+        "commodities",
+        "icom"
+      ]
+    },
+    {
+      "_id": "IE00BDVPNG13",
+      "isin": "IE00BDVPNG13",
+      "symbol": "WTAI.LSE",
+      "k": "ETF_EQ",
+      "l": "Artificial Intelligence",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "WisdomTree",
+      "d": "Thematic equity: companies exposed to AI software, hardware and enablement (UCITS ETF).",
+      "searchableTerms": [
+        "intelligenza artificiale",
+        "artificial intelligence",
+        "ai generativa",
+        "machine learning",
+        "wtai"
+      ],
+      "preferenceThemeIds": [
+        "artificial_intelligence"
+      ]
+    },
+    {
+      "_id": "IE00BDZVHD04",
+      "isin": "IE00BDZVHD04",
+      "symbol": "DPYE.LSE",
+      "k": "ETF_EQ",
+      "l": "iShares Developed Markets Property Yield UCITS ETF",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "EUR",
+      "hedged": true,
+      "hedgeTo": "EUR",
+      "provider": "iShares",
+      "d": "This ETF tracks mirror the financial performance of an index, which is constructed from publicly traded real estate companies and Real Estate Investment Trusts (REITs).",
+      "searchableTerms": [
+        "immobiliare",
+        "immobiliari",
+        "property",
+        "reit",
+        "dpye"
+      ],
+      "preferenceThemeIds": [
+        "real_estate"
+      ]
+    },
+    {
+      "_id": "IE00BF0V4615",
+      "isin": "IE00BF0V4615",
+      "symbol": "UD06.LSE",
+      "k": "ETF_CM",
+      "l": "UBS Bloomberg Commodity CMCI SF UCITS ETF hGBP acc",
+      "x": 3,
+      "yield": "accumulating",
+      "quoteCurrency": "GBP",
+      "hedged": true,
+      "hedgeTo": "GBP",
+      "provider": "UBS",
+      "d": "Diversified commodity exposure through the UBS BCOM Constant Maturity Commodity Index hedged to GBP; synthetic, accumulating share class.",
+      "searchableTerms": [
+        "paniere",
+        "materie prime",
+        "commodities",
+        "ud06"
+      ]
+    },
+    {
+      "_id": "IE00BF3N7094",
+      "isin": "IE00BF3N7094",
+      "symbol": "HIGH.LSE",
+      "k": "ETF_BD",
+      "l": "€ High Yield Corp",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "EUR",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Euro-denominated high-yield corporate bonds (credit risk sleeve in EUR).",
+      "searchableTerms": [
+        "alto rendimento",
+        "high yield",
+        "speculativo",
+        "high"
+      ]
+    },
+    {
+      "_id": "IE00BF4RFH31",
+      "isin": "IE00BF4RFH31",
+      "symbol": "WSML.LSE",
+      "k": "ETF_EQ",
+      "l": "World Small",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Developed Markets global small caps (MSCI World Small Cap).",
+      "searchableTerms": [
+        "piccole capitalizzazioni",
+        "bassa capitalizzazione",
+        "small cap",
+        "small cap mondiali",
+        "wsml"
+      ]
+    },
+    {
+      "_id": "IE00BF540Y54",
+      "isin": "IE00BF540Y54",
+      "symbol": "AGBP.LSE",
+      "k": "ETF_BD",
+      "l": "iShares Core Global Aggregate Bond UCITS ETF GBP Hedged (Dist)",
+      "x": 2,
+      "yield": "distributing",
+      "quoteCurrency": "GBP",
+      "hedged": true,
+      "hedgeTo": "GBP",
+      "provider": "iShares",
+      "d": "Global investment-grade aggregate bond exposure hedged to GBP; distributing share class.",
+      "searchableTerms": [
+        "aggregato",
+        "aggregate",
+        "agbp"
+      ]
+    },
+    {
+      "_id": "IE00BFM6TD65",
+      "isin": "IE00BFM6TD65",
+      "symbol": "EMCA.LSE",
+      "k": "ETF_BD",
+      "l": "iShares J.P. Morgan $ EM Corp Bond UCITS ETF USD (Acc)",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "USD-denominated emerging-market corporate bonds tracking the J.P. Morgan CEMBI Broad Diversified Core Index; accumulating share class.",
+      "searchableTerms": [
+        "debito emergente",
+        "debito dei paesi emergenti",
+        "emerging market debt",
+        "credito corporate emergente",
+        "emerging corporate debt",
+        "emca"
+      ]
+    },
+    {
+      "_id": "IE00BFYTYS33",
+      "isin": "IE00BFYTYS33",
+      "symbol": "IWVU.LSE",
+      "k": "ETF_EQ",
+      "l": "iShares Edge MSCI World Value Factor UCITS ETF",
+      "x": 3,
+      "yield": "distributing",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "This fund tracks the performance of a specialized index.",
+      "searchableTerms": [
+        "value",
+        "sottovalutate",
+        "iwvu"
+      ]
+    },
+    {
+      "_id": "IE00BFZPF546",
+      "isin": "IE00BFZPF546",
+      "symbol": "EMGA.LSE",
+      "k": "ETF_BD",
+      "l": "EM Local Gov",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Emerging Markets local-currency government bonds (FX + duration risk sleeve).",
+      "searchableTerms": [
+        "debito emergente",
+        "debito dei paesi emergenti",
+        "emerging market debt",
+        "debito emergente in valuta locale",
+        "local currency emerging debt",
+        "emga"
+      ]
+    },
+    {
+      "_id": "IE00BG0J4C88",
+      "isin": "IE00BG0J4C88",
+      "symbol": "LOCK.LSE",
+      "k": "ETF_EQ",
+      "l": "Digital Security",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Sector/thematic equity: cybersecurity and digital security companies (UCITS ETF).",
+      "searchableTerms": [
+        "sicurezza informatica",
+        "cybersecurity",
+        "cyber security",
+        "sicurezza digitale",
+        "lock"
+      ],
+      "preferenceThemeIds": [
+        "cybersecurity"
+      ]
+    },
+    {
+      "_id": "IE00BG47KH54",
+      "isin": "IE00BG47KH54",
+      "symbol": "VAGF.XETRA",
+      "k": "ETF_BD",
+      "l": "Global Agg EUR-H (Acc) - Vanguard",
+      "x": 2,
+      "yield": "accumulating",
+      "quoteCurrency": "EUR",
+      "hedged": true,
+      "hedgeTo": "EUR",
+      "provider": "Vanguard",
+      "d": "Global aggregate bonds, EUR-hedged accumulating share class (Bloomberg Global Aggregate Float Adjusted and Scaled Index).",
+      "searchableTerms": [
+        "aggregato",
+        "aggregate",
+        "vagf"
+      ]
+    },
+    {
+      "_id": "IE00BGBN6P67",
+      "isin": "IE00BGBN6P67",
+      "symbol": "BCHN.LSE",
+      "k": "ETF_EQ",
+      "l": "Global Blockchain",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "Invesco",
+      "d": "Thematic equity: companies exposed to blockchain ecosystem and infrastructure (UCITS ETF).",
+      "searchableTerms": [
+        "blockchain",
+        "tecnologia blockchain",
+        "infrastruttura blockchain",
+        "bchn"
+      ]
+    },
+    {
+      "_id": "IE00BGJWWV33",
+      "isin": "IE00BGJWWV33",
+      "symbol": "EIB5.XETRA",
+      "k": "ETF_BD",
+      "l": "Invesco Euro Government Bond 3-5 Year UCITS ETF",
+      "x": 2,
+      "yield": "distributing",
+      "quoteCurrency": "EUR",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "Invesco",
+      "d": "Euro government bonds from France, Germany, Italy, Netherlands and Spain with 3-5 year maturity exposure tracking Bloomberg Euro Government Select 3-5.",
+      "searchableTerms": [
+        "intermedia",
+        "intermedio",
+        "intermedie",
+        "intermedi",
+        "eurozona tre cinque anni",
+        "eib5"
+      ]
+    },
+    {
+      "_id": "IE00BGSF1X88",
+      "isin": "IE00BGSF1X88",
+      "symbol": "IB01.LSE",
+      "k": "ETF_BD",
+      "l": "$ Tsy 0-1yr",
+      "x": 1,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Ultra-short US Treasury bonds (0–1 year), near-cash alternative.",
+      "searchableTerms": [
+        "breve",
+        "brevi",
+        "brevissimo",
+        "brevissimi",
+        "treasury fino a un anno",
+        "ib01"
+      ]
+    },
+    {
+      "_id": "IE00BJ5JPG56",
+      "isin": "IE00BJ5JPG56",
+      "symbol": "ICGA.XETRA",
+      "k": "ETF_EQ",
+      "l": "iShares MSCI China UCITS ETF USD (Acc)",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "EUR",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Chinese large- and mid-cap equity exposure tracking the MSCI China Index; accumulating share class.",
+      "searchableTerms": [
+        "cina",
+        "mercato cinese",
+        "azioni cinesi",
+        "china equity",
+        "icga"
+      ]
+    },
+    {
+      "_id": "IE00BJXRT698",
+      "isin": "IE00BJXRT698",
+      "symbol": "TBIL.SW",
+      "k": "ETF_BD",
+      "l": "State Street SPDR Bloomberg 1-3 Month T-Bill UCITS ETF Acc",
+      "x": 1,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "SPDR",
+      "d": "USD-denominated US Treasury bills with remaining maturities between one and three months; accumulating share class.",
+      "searchableTerms": [
+        "breve",
+        "brevi",
+        "brevissimo",
+        "brevissimi",
+        "treasury bill",
+        "t bill",
+        "tbil"
+      ]
+    },
+    {
+      "_id": "IE00BK5BQT80",
+      "isin": "IE00BK5BQT80",
+      "symbol": "VWRA.LSE",
+      "k": "ETF_EQ",
+      "l": "All-World",
+      "x": 3,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "Vanguard",
+      "d": "Global equity exposure across developed + emerging markets (FTSE All-World).",
+      "searchableTerms": [
+        "mondiale",
+        "acwi",
+        "all country",
+        "vwra"
+      ]
+    },
+    {
+      "_id": "IE00BK5BR733",
+      "isin": "IE00BK5BR733",
+      "symbol": "VFEA.LSE",
+      "k": "ETF_EQ",
+      "l": "Vanguard FTSE Emerging Markets UCITS ETF USD Acc",
+      "x": 3,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "Vanguard",
+      "d": "Broad emerging-market large- and mid-cap equity exposure tracking the FTSE Emerging Index; physically replicated, accumulating share class.",
+      "searchableTerms": [
+        "emergenti",
+        "emerging",
+        "vfea"
+      ]
+    },
+    {
+      "_id": "IE00BK7XZ629",
+      "isin": "IE00BK7XZ629",
+      "symbol": "IBTC.SW",
+      "k": "ETF_BD",
+      "l": "$ Tsy 1-3 CHF-H",
+      "x": 1,
+      "yield": "accumulating",
+      "quoteCurrency": "CHF",
+      "hedged": true,
+      "hedgeTo": "CHF",
+      "provider": "iShares",
+      "d": "US Treasury bonds 1–3 years, CHF-hedged accumulating share class.",
+      "searchableTerms": [
+        "breve",
+        "brevi",
+        "brevissimo",
+        "brevissimi",
+        "treasury uno tre anni franchi",
+        "ibtc"
+      ]
+    },
+    {
+      "_id": "IE00BK7Y2P34",
+      "isin": "IE00BK7Y2P34",
+      "symbol": "SGLU.AS",
+      "k": "ETF_BD",
+      "l": "iShares Global Govt Bond UCITS ETF USD Hedged (Acc)",
+      "x": 2,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": true,
+      "hedgeTo": "USD",
+      "provider": "iShares",
+      "d": "Developed-market government bonds tracking the FTSE G7 Government Bond Index and hedged to USD; accumulating share class.",
+      "searchableTerms": [
+        "multipaese",
+        "sglu"
+      ]
+    },
+    {
+      "_id": "IE00BKM4GZ66",
+      "isin": "IE00BKM4GZ66",
+      "symbol": "EIMI.LSE",
+      "k": "ETF_EQ",
+      "l": "EM IMI",
+      "x": 3,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Emerging Markets equity (MSCI Emerging Markets IMI).",
+      "searchableTerms": [
+        "emergenti",
+        "emerging",
+        "eimi"
+      ]
+    },
+    {
+      "_id": "IE00BKPT2S34",
+      "isin": "IE00BKPT2S34",
+      "symbol": "IS3V.XETRA",
+      "k": "ETF_BD",
+      "l": "iShares Global Inflation Linked Govt Bond UCITS ETF EUR Hedged (Acc)",
+      "x": 2,
+      "yield": "accumulating",
+      "quoteCurrency": "EUR",
+      "hedged": true,
+      "hedgeTo": "EUR",
+      "provider": "iShares",
+      "d": "Global government inflation-linked bonds with currency exposure hedged to EUR; accumulating share class.",
+      "searchableTerms": [
+        "inflazione",
+        "inflation linked",
+        "inflazione globale coperta in euro",
+        "global inflation linked",
+        "is3v"
+      ]
+    },
+    {
+      "_id": "IE00BKT6FT27",
+      "isin": "IE00BKT6FT27",
+      "symbol": "IGLE.AS",
+      "k": "ETF_BD",
+      "l": "Global Govt EUR-H (Dist)",
+      "x": 2,
+      "yield": "distributing",
+      "quoteCurrency": "EUR",
+      "hedged": true,
+      "hedgeTo": "EUR",
+      "provider": "iShares",
+      "d": "Global government bonds (FTSE G7 Government Bond Index), currency-hedged to EUR.",
+      "searchableTerms": [
+        "multipaese",
+        "igle"
+      ]
+    },
+    {
+      "_id": "IE00BL0BMZ89",
+      "isin": "IE00BL0BMZ89",
+      "symbol": "GOAT.LSE",
+      "k": "ETF_EQ",
+      "l": "VanEck Morningstar Global Wide Moat UCITS ETF",
+      "x": 3,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "VanEck",
+      "d": "The VanEck Morningstar Global Wide Moat UCITS ETF strategically invests in publicly traded companies across the globe.",
+      "searchableTerms": [
+        "qualità",
+        "quality",
+        "moat",
+        "goat"
+      ]
+    },
+    {
+      "_id": "IE00BLR6Q544",
+      "isin": "IE00BLR6Q544",
+      "symbol": "HERU.LSE",
+      "k": "ETF_EQ",
+      "l": "Video Games & Esports",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "Global X",
+      "d": "Thematic equity: global video gaming & esports companies (UCITS ETF).",
+      "searchableTerms": [
+        "videogiochi",
+        "gaming",
+        "esports",
+        "e sport",
+        "video games",
+        "heru"
+      ],
+      "preferenceThemeIds": [
+        "gaming"
+      ]
+    },
+    {
+      "_id": "IE00BM67HT60",
+      "isin": "IE00BM67HT60",
+      "symbol": "XDWT.LSE",
+      "k": "ETF_EQ",
+      "l": "Xtrackers MSCI World Information Technology UCITS ETF 1C",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "Xtrackers",
+      "d": "The MSCI World Information Technology 20-35 Custom Index tracks the investment performance of large and medium-sized corporations operating in the Information Technology sector (as defined by GICS) across developed markets.",
+      "searchableTerms": [
+        "tecnologia informatica",
+        "settore tecnologico",
+        "information technology",
+        "software e hardware",
+        "xdwt"
+      ],
+      "preferenceThemeIds": [
+        "technology"
+      ]
+    },
+    {
+      "_id": "IE00BMC38736",
+      "isin": "IE00BMC38736",
+      "symbol": "SMH.LSE",
+      "k": "ETF_EQ",
+      "l": "Semiconductors",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "VanEck",
+      "d": "Sector equity: global semiconductors & chip ecosystem (UCITS ETF).",
+      "searchableTerms": [
+        "semiconduttori",
+        "chip",
+        "microchip",
+        "chipmaker",
+        "smh"
+      ],
+      "preferenceThemeIds": [
+        "semiconductors"
+      ]
+    },
+    {
+      "_id": "IE00BMDBMM96",
+      "isin": "IE00BMDBMM96",
+      "symbol": "IGLC.SW",
+      "k": "ETF_BD",
+      "l": "iShares Global Govt Bond UCITS ETF CHF Hedged Acc",
+      "x": 2,
+      "yield": "accumulating",
+      "quoteCurrency": "CHF",
+      "hedged": true,
+      "hedgeTo": "CHF",
+      "provider": "iShares",
+      "d": "Developed-market government bonds, tracking the FTSE G7 Government Bond Index and hedged to CHF; accumulating share class.",
+      "searchableTerms": [
+        "multipaese",
+        "iglc"
+      ]
+    },
+    {
+      "_id": "IE00BNGJJT35",
+      "isin": "IE00BNGJJT35",
+      "symbol": "SP2Q.XETRA",
+      "k": "ETF_EQ",
+      "l": "Invesco S&P 500 Equal Weight UCITS ETF Acc",
+      "x": 3,
+      "yield": "accumulating",
+      "quoteCurrency": "EUR",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "Invesco",
+      "d": "US large-cap equity exposure tracking the S&P 500 Equal Weight Index, reducing concentration in the largest constituents; physically replicated, accumulating share class.",
+      "searchableTerms": [
+        "usa",
+        "statunitense",
+        "s&p 500",
+        "sp2q"
+      ]
+    },
+    {
+      "_id": "IE00BP3QZ601",
+      "isin": "IE00BP3QZ601",
+      "symbol": "IWQU.LSE",
+      "k": "ETF_EQ",
+      "l": "World Quality",
+      "x": 3,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Developed Markets global quality factor (MSCI World Sector Neutral Quality).",
+      "searchableTerms": [
+        "qualità",
+        "quality",
+        "moat",
+        "iwqu"
+      ]
+    },
+    {
+      "_id": "IE00BP3QZ825",
+      "isin": "IE00BP3QZ825",
+      "symbol": "IWMO.LSE",
+      "k": "ETF_EQ",
+      "l": "World Momentum",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Developed Markets global equity tilted to momentum (MSCI World Momentum).",
+      "searchableTerms": [
+        "momentum",
+        "trend following",
+        "iwmo"
+      ]
+    },
+    {
+      "_id": "IE00BP3QZB59",
+      "isin": "IE00BP3QZB59",
+      "symbol": "IWVL.LSE",
+      "k": "ETF_EQ",
+      "l": "World Value",
+      "x": 3,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Developed Markets global equity tilted to value (MSCI World Enhanced Value).",
+      "searchableTerms": [
+        "value",
+        "sottovalutate",
+        "iwvl"
+      ]
+    },
+    {
+      "_id": "IE00BSKRJZ44",
+      "isin": "IE00BSKRJZ44",
+      "symbol": "IDTL.LSE",
+      "k": "ETF_BD",
+      "l": "iShares $ Treasury Bond 20+yr UCITS ETF USD (Dist)",
+      "x": 4,
+      "yield": "distributing",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "USD-denominated US Treasury bonds with remaining maturities above 20 years; distributing share class.",
+      "searchableTerms": [
+        "lunga",
+        "lungo",
+        "lunghe",
+        "lunghi",
+        "ultralunga",
+        "ultralungo",
+        "treasury ventennali",
+        "lunghissimi usa",
+        "idtl"
+      ]
+    },
+    {
+      "_id": "IE00BSPLC298",
+      "isin": "IE00BSPLC298",
+      "symbol": "ZPRX.XETRA",
+      "k": "ETF_EQ",
+      "l": "State Street SPDR MSCI Europe Small Cap Value Weighted UCITS ETF",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "EUR",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "SPDR",
+      "d": "Developed-Europe small-cap equity exposure tracking the MSCI Europe Small Cap Value Weighted Index; accumulating share class.",
+      "searchableTerms": [
+        "piccole capitalizzazioni",
+        "bassa capitalizzazione",
+        "small cap",
+        "small cap value europa",
+        "zprx"
+      ]
+    },
+    {
+      "_id": "IE00BSPLC413",
+      "isin": "IE00BSPLC413",
+      "symbol": "ZPRV.XETRA",
+      "k": "ETF_EQ",
+      "l": "State Street SPDR MSCI USA Small Cap Value Weighted UCITS ETF",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "EUR",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "SPDR",
+      "d": "US small-cap equity exposure tracking the MSCI USA Small Cap Value Weighted Index; accumulating share class.",
+      "searchableTerms": [
+        "piccole capitalizzazioni",
+        "bassa capitalizzazione",
+        "small cap",
+        "small cap value usa",
+        "zprv"
+      ]
+    },
+    {
+      "_id": "IE00BWK1SP74",
+      "isin": "IE00BWK1SP74",
+      "symbol": "EMUC.SW",
+      "k": "ETF_EQ",
+      "l": "EMU CHF-H",
+      "x": 3,
+      "yield": "accumulating",
+      "quoteCurrency": "CHF",
+      "hedged": true,
+      "hedgeTo": "CHF",
+      "provider": "iShares",
+      "d": "Euro area equities (MSCI EMU) with currency hedging back to CHF (CHF-hedged share class).",
+      "searchableTerms": [
+        "europei",
+        "europeo",
+        "europe",
+        "emuc"
+      ]
+    },
+    {
+      "_id": "IE00BYM11K57",
+      "isin": "IE00BYM11K57",
+      "symbol": "ACWIE.SW",
+      "k": "ETF_EQ",
+      "l": "UBS MSCI ACWI SF UCITS ETF hEUR acc",
+      "x": 3,
+      "yield": "accumulating",
+      "quoteCurrency": "EUR",
+      "hedged": true,
+      "hedgeTo": "EUR",
+      "provider": "UBS",
+      "d": "Global developed- and emerging-market equity exposure; developed-market currency exposure is 100% hedged to EUR; synthetic, accumulating share class.",
+      "searchableTerms": [
+        "mondiale",
+        "acwi",
+        "all country",
+        "acwie"
+      ]
+    },
+    {
+      "_id": "IE00BYM11L64",
+      "isin": "IE00BYM11L64",
+      "symbol": "ACWIS.SW",
+      "k": "ETF_EQ",
+      "l": "UBS MSCI ACWI SF UCITS ETF hCHF acc",
+      "x": 3,
+      "yield": "accumulating",
+      "quoteCurrency": "CHF",
+      "hedged": true,
+      "hedgeTo": "CHF",
+      "provider": "UBS",
+      "d": "Global developed- and emerging-market equity exposure; developed-market currency exposure is 100% hedged to CHF; synthetic, accumulating share class.",
+      "searchableTerms": [
+        "mondiale",
+        "acwi",
+        "all country",
+        "acwis"
+      ]
+    },
+    {
+      "_id": "IE00BYSZ5R67",
+      "isin": "IE00BYSZ5R67",
+      "symbol": "TRS5.LSE",
+      "k": "ETF_BD",
+      "l": "State Street SPDR Bloomberg 3-7 Year U.S. Treasury Bond UCITS ETF Dist",
+      "x": 2,
+      "yield": "distributing",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "SPDR",
+      "d": "USD-denominated US Treasury bonds with 3-7 year maturity exposure; distributing share class.",
+      "searchableTerms": [
+        "intermedia",
+        "intermedio",
+        "intermedie",
+        "intermedi",
+        "treasury tre sette anni",
+        "trs5"
+      ]
+    },
+    {
+      "_id": "IE00BYTRR640",
+      "isin": "IE00BYTRR640",
+      "symbol": "WCOD.LSE",
+      "k": "ETF_EQ",
+      "l": "State Street SPDR MSCI World Consumer Discretionary UCITS ETF",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "SPDR",
+      "d": "Developed-market consumer discretionary equity exposure tracking the MSCI World Consumer Discretionary 35/20 Capped Index; accumulating share class.",
+      "searchableTerms": [
+        "consumi discrezionali",
+        "beni voluttuari",
+        "consumer discretionary",
+        "wcod"
+      ]
+    },
+    {
+      "_id": "IE00BYTRR756",
+      "isin": "IE00BYTRR756",
+      "symbol": "WCOS.LSE",
+      "k": "ETF_EQ",
+      "l": "State Street SPDR MSCI World Consumer Staples UCITS ETF",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "SPDR",
+      "d": "Developed-market consumer staples equity exposure tracking the MSCI World Consumer Staples 35/20 Capped Index; accumulating share class.",
+      "searchableTerms": [
+        "beni di prima necessità",
+        "consumi difensivi",
+        "consumer staples",
+        "wcos"
+      ]
+    },
+    {
+      "_id": "IE00BYTRR863",
+      "isin": "IE00BYTRR863",
+      "symbol": "WNRG.LSE",
+      "k": "ETF_EQ",
+      "l": "State Street SPDR MSCI World Energy UCITS ETF",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "SPDR",
+      "d": "Developed-market energy sector equity exposure tracking the MSCI World Energy 35/20 Capped Index; accumulating share class.",
+      "searchableTerms": [
+        "petrolio",
+        "petrolifero",
+        "idrocarburi",
+        "oil and gas",
+        "energetico",
+        "wnrg"
+      ],
+      "preferenceThemeIds": [
+        "energy"
+      ]
+    },
+    {
+      "_id": "IE00BYTRR970",
+      "isin": "IE00BYTRR970",
+      "symbol": "WFIN.LSE",
+      "k": "ETF_EQ",
+      "l": "State Street SPDR MSCI World Financials UCITS ETF",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "SPDR",
+      "d": "Developed-market financial sector equity exposure tracking the MSCI World Financials 35/20 Capped Index; accumulating share class.",
+      "searchableTerms": [
+        "servizi finanziari",
+        "settore finanziario",
+        "banche",
+        "assicurazioni",
+        "financials",
+        "wfin"
+      ],
+      "preferenceThemeIds": [
+        "financials"
+      ]
+    },
+    {
+      "_id": "IE00BYTRRB94",
+      "isin": "IE00BYTRRB94",
+      "symbol": "WHEA.LSE",
+      "k": "ETF_EQ",
+      "l": "State Street SPDR MSCI World Health Care UCITS ETF",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "SPDR",
+      "d": "Developed-market healthcare sector equity exposure tracking the MSCI World Health Care 35/20 Capped Index; accumulating share class.",
+      "searchableTerms": [
+        "healthcare",
+        "health care",
+        "sanità",
+        "sanitario",
+        "sanitaria",
+        "salute",
+        "medicina",
+        "medicale",
+        "whea"
+      ],
+      "preferenceThemeIds": [
+        "healthcare"
+      ]
+    },
+    {
+      "_id": "IE00BYTRRC02",
+      "isin": "IE00BYTRRC02",
+      "symbol": "WNDU.LSE",
+      "k": "ETF_EQ",
+      "l": "State Street SPDR MSCI World Industrials UCITS ETF",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "SPDR",
+      "d": "Developed-market industrials equity exposure tracking the MSCI World Industrials 35/20 Capped Index; accumulating share class.",
+      "searchableTerms": [
+        "industriale",
+        "industriali",
+        "industrials",
+        "wndu"
+      ]
+    },
+    {
+      "_id": "IE00BYTRRF33",
+      "isin": "IE00BYTRRF33",
+      "symbol": "WMAT.LSE",
+      "k": "ETF_EQ",
+      "l": "State Street SPDR MSCI World Materials UCITS ETF",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "SPDR",
+      "d": "Developed-market materials equity exposure tracking the MSCI World Materials 35/20 Capped Index; accumulating share class.",
+      "searchableTerms": [
+        "materiali",
+        "minerario",
+        "chimica",
+        "basic materials",
+        "wmat"
+      ]
+    },
+    {
+      "_id": "IE00BYTRRG40",
+      "isin": "IE00BYTRRG40",
+      "symbol": "WTEL.LSE",
+      "k": "ETF_EQ",
+      "l": "State Street SPDR MSCI World Communication Services UCITS ETF",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "SPDR",
+      "d": "Developed-market communication services equity exposure tracking the MSCI World Communication Services 35/20 Capped Index; accumulating share class.",
+      "searchableTerms": [
+        "telecomunicazioni",
+        "servizi di comunicazione",
+        "communication services",
+        "wtel"
+      ]
+    },
+    {
+      "_id": "IE00BYTRRH56",
+      "isin": "IE00BYTRRH56",
+      "symbol": "WUTI.LSE",
+      "k": "ETF_EQ",
+      "l": "State Street SPDR MSCI World Utilities UCITS ETF",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "SPDR",
+      "d": "Developed-market utilities equity exposure tracking the MSCI World Utilities 35/20 Capped Index; accumulating share class.",
+      "searchableTerms": [
+        "servizi di pubblica utilità",
+        "utility",
+        "utilities",
+        "wuti"
+      ]
+    },
+    {
+      "_id": "IE00BYVDRF92",
+      "isin": "IE00BYVDRF92",
+      "symbol": "ACGUKD.SW",
+      "k": "ETF_EQ",
+      "l": "UBS MSCI ACWI SF UCITS ETF hGBP UKdis",
+      "x": 3,
+      "yield": "distributing",
+      "quoteCurrency": "GBP",
+      "hedged": true,
+      "hedgeTo": "GBP",
+      "provider": "UBS",
+      "d": "Global developed- and emerging-market equity exposure; developed-market currency exposure is 100% hedged to GBP; synthetic, distributing share class.",
+      "searchableTerms": [
+        "mondiale",
+        "acwi",
+        "all country",
+        "acgukd"
+      ]
+    },
+    {
+      "_id": "IE00BYXYYJ35",
+      "isin": "IE00BYXYYJ35",
+      "symbol": "LQDA.LSE",
+      "k": "ETF_BD",
+      "l": "iShares $ Corp Bond UCITS ETF USD Acc",
+      "x": 2,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "US dollar-denominated investment-grade corporate bonds, tracking the iBoxx USD Liquid Investment Grade Index; accumulating share class.",
+      "searchableTerms": [
+        "societarie",
+        "societario",
+        "corporate",
+        "investment grade",
+        "lqda"
+      ]
+    },
+    {
+      "_id": "IE00BYXYYK40",
+      "isin": "IE00BYXYYK40",
+      "symbol": "JPEA.LSE",
+      "k": "ETF_BD",
+      "l": "$ EM Bond",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Emerging Markets sovereign/quasi-sovereign USD bonds (J.P. Morgan $ EM Bond index exposure).",
+      "searchableTerms": [
+        "debito emergente",
+        "debito dei paesi emergenti",
+        "emerging market debt",
+        "debito emergente in dollari",
+        "debito sovrano emergente",
+        "jpea"
+      ]
+    },
+    {
+      "_id": "IE00BYXYYL56",
+      "isin": "IE00BYXYYL56",
+      "symbol": "IHYA.LSE",
+      "k": "ETF_BD",
+      "l": "iShares $ High Yield Corp Bond UCITS ETF USD (Acc)",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "USD-denominated high-yield corporate bonds tracking the iBoxx USD Liquid High Yield Capped Index; accumulating share class.",
+      "searchableTerms": [
+        "alto rendimento",
+        "high yield",
+        "speculativo",
+        "ihya"
+      ]
+    },
+    {
+      "_id": "IE00BYXYYM63",
+      "isin": "IE00BYXYYM63",
+      "symbol": "IUAA.LSE",
+      "k": "ETF_BD",
+      "l": "iShares US Aggregate Bond UCITS ETF",
+      "x": 2,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "The investment objective of the Fund is to provide investors with a total return, taking into account both capital and income returns, which reflects the return of the Bloomberg Barclays US Aggregate Bond Index.",
+      "searchableTerms": [
+        "statunitense aggregato",
+        "us aggregate",
+        "iuaa"
+      ]
+    },
+    {
+      "_id": "IE00BYYHSQ67",
+      "isin": "IE00BYYHSQ67",
+      "symbol": "WQDV.LSE",
+      "k": "ETF_EQ",
+      "l": "iShares MSCI World Quality Dividend Advanced UCITS ETF",
+      "x": 3,
+      "yield": "distributing",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "This Fund tracks the performance of the MSCI World High Dividend Yield ESG Reduced Carbon Target Select Index.",
+      "searchableTerms": [
+        "dividendo",
+        "dividendi",
+        "dividend",
+        "wqdv"
+      ],
+      "preferenceThemeIds": [
+        "dividend_income"
+      ]
+    },
+    {
+      "_id": "IE00BYYLVJ24",
+      "isin": "IE00BYYLVJ24",
+      "symbol": "BCFE.XETRA",
+      "k": "ETF_CM",
+      "l": "UBS Bloomberg Commodity CMCI SF UCITS ETF hEUR acc",
+      "x": 3,
+      "yield": "accumulating",
+      "quoteCurrency": "EUR",
+      "hedged": true,
+      "hedgeTo": "EUR",
+      "provider": "UBS",
+      "d": "Diversified commodity exposure through the UBS BCOM Constant Maturity Commodity Index hedged to EUR; synthetic, accumulating share class.",
+      "searchableTerms": [
+        "paniere",
+        "materie prime",
+        "commodities",
+        "bcfe"
+      ]
+    },
+    {
+      "_id": "IE00BYYLVK39",
+      "isin": "IE00BYYLVK39",
+      "symbol": "BCCMS.SW",
+      "k": "ETF_CM",
+      "l": "UBS Bloomberg Commodity CMCI SF UCITS ETF hCHF acc",
+      "x": 3,
+      "yield": "accumulating",
+      "quoteCurrency": "CHF",
+      "hedged": true,
+      "hedgeTo": "CHF",
+      "provider": "UBS",
+      "d": "Diversified commodity exposure through the UBS BCOM Constant Maturity Commodity Index hedged to CHF; synthetic, accumulating share class.",
+      "searchableTerms": [
+        "paniere",
+        "materie prime",
+        "commodities",
+        "bccms"
+      ]
+    },
+    {
+      "_id": "IE00BYZK4552",
+      "isin": "IE00BYZK4552",
+      "symbol": "RBOT.LSE",
+      "k": "ETF_EQ",
+      "l": "Automation & Robotics",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Thematic equity: automation, industrial tech and robotics (UCITS ETF).",
+      "searchableTerms": [
+        "automazione",
+        "robotica",
+        "robot industriali",
+        "automation",
+        "robotics",
+        "rbot"
+      ],
+      "preferenceThemeIds": [
+        "automation_robotics"
+      ]
+    },
+    {
+      "_id": "IE00BYZK4776",
+      "isin": "IE00BYZK4776",
+      "symbol": "HEAL.LSE",
+      "k": "ETF_EQ",
+      "l": "Healthcare Innovation",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Thematic equity: healthcare, biotech, med-tech (UCITS ETF).",
+      "searchableTerms": [
+        "healthcare",
+        "health care",
+        "innovation",
+        "innovazione",
+        "innovazioni",
+        "sanità",
+        "sanitario",
+        "sanitaria",
+        "salute",
+        "medicina",
+        "medicale",
+        "biotecnologia",
+        "medtech",
+        "heal"
+      ],
+      "preferenceThemeIds": [
+        "healthcare"
+      ]
+    },
+    {
+      "_id": "IE00BZ043R46",
+      "isin": "IE00BZ043R46",
+      "symbol": "AGGU.LSE",
+      "k": "ETF_BD",
+      "l": "iShares Core Global Aggregate Bond UCITS ETF USD Hedged (Acc)",
+      "x": 2,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": true,
+      "hedgeTo": "USD",
+      "provider": "iShares",
+      "d": "Global investment-grade aggregate bond exposure hedged to USD; accumulating share class.",
+      "searchableTerms": [
+        "aggregato",
+        "aggregate",
+        "aggu"
+      ]
+    },
+    {
+      "_id": "IE00BZ56RG20",
+      "isin": "IE00BZ56RG20",
+      "symbol": "DGRA.LSE",
+      "k": "ETF_EQ",
+      "l": "WisdomTree US Quality Dividend Growth UCITS ETF USD Acc",
+      "x": 3,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "WisdomTree",
+      "d": "US equity exposure focused on high-quality companies with dividend-growth characteristics; physically replicated, accumulating share class.",
+      "searchableTerms": [
+        "dividendo",
+        "dividendi",
+        "dividend",
+        "dgra"
+      ],
+      "preferenceThemeIds": [
+        "dividend_income"
+      ]
+    },
+    {
+      "_id": "IE00BZCQB185",
+      "isin": "IE00BZCQB185",
+      "symbol": "NDIA.LSE",
+      "k": "ETF_EQ",
+      "l": "India (MSCI)",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "iShares",
+      "d": "Emerging Markets focus: large and mid-cap companies in India (MSCI India).",
+      "searchableTerms": [
+        "india",
+        "mercato indiano",
+        "azioni indiane",
+        "ndia"
+      ]
+    },
+    {
+      "_id": "JE00B1VS3770",
+      "isin": "JE00B1VS3770",
+      "symbol": "PHAU.LSE",
+      "k": "ETC",
+      "l": "WisdomTree Physical Gold",
+      "x": 3,
+      "yield": "n/a",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "WisdomTree",
+      "d": "WisdomTree Physical Gold is an Exchange Traded Commodity (ETC) that meets UCITS eligibility criteria.",
+      "searchableTerms": [
+        "oro",
+        "aurifero",
+        "gold",
+        "phau"
+      ],
+      "preferenceThemeIds": [
+        "gold"
+      ]
+    },
+    {
+      "_id": "LU0274211480",
+      "isin": "LU0274211480",
+      "symbol": "DBXD.XETRA",
+      "k": "ETF_EQ",
+      "l": "Xtrackers DAX UCITS ETF 1C",
+      "x": 3,
+      "yield": "accumulating",
+      "quoteCurrency": "EUR",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "Xtrackers",
+      "d": "German large-cap equity exposure through the DAX Index; physically replicated, accumulating share class.",
+      "searchableTerms": [
+        "domestico",
+        "home bias",
+        "germania",
+        "tedesco",
+        "dax",
+        "dbxd"
+      ]
+    },
+    {
+      "_id": "LU0274212538",
+      "isin": "LU0274212538",
+      "symbol": "DBXI.XETRA",
+      "k": "ETF_EQ",
+      "l": "Xtrackers FTSE MIB UCITS ETF 1D",
+      "x": 3,
+      "yield": "distributing",
+      "quoteCurrency": "EUR",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "Xtrackers",
+      "d": "Italian large-cap equity exposure through the FTSE MIB Index; physically replicated, distributing share class.",
+      "searchableTerms": [
+        "domestico",
+        "home bias",
+        "italia",
+        "italiano",
+        "ftse mib",
+        "dbxi"
+      ]
+    },
+    {
+      "_id": "LU0290356954",
+      "isin": "LU0290356954",
+      "symbol": "DBXQ.XETRA",
+      "k": "ETF_BD",
+      "l": "Xtrackers II Eurozone Government Bond 3-5 UCITS ETF",
+      "x": 2,
+      "yield": "accumulating",
+      "quoteCurrency": "EUR",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "Xtrackers",
+      "d": "Euro-denominated eurozone government bonds with 3-5 year maturity exposure tracking Markit iBoxx EUR Eurozone 3-5.",
+      "searchableTerms": [
+        "intermedia",
+        "intermedio",
+        "intermedie",
+        "intermedi",
+        "eurozona tre cinque anni",
+        "dbxq"
+      ]
+    },
+    {
+      "_id": "LU0290358497",
+      "isin": "LU0290358497",
+      "symbol": "XEON.XETRA",
+      "k": "ETF_MM",
+      "l": "EUR Overnight (Swap)",
+      "x": 1,
+      "yield": "accumulating",
+      "quoteCurrency": "EUR",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "Xtrackers",
+      "d": "Money-market style exposure via overnight rate swap index (synthetic replication).",
+      "searchableTerms": [
+        "monetario",
+        "liquidità",
+        "overnight",
+        "parcheggio",
+        "estr",
+        "liquidità in euro",
+        "monetario euro",
+        "xeon"
+      ]
+    },
+    {
+      "_id": "LU1248511575",
+      "isin": "LU1248511575",
+      "symbol": "SMTC.LSE",
+      "k": "ETF_MM",
+      "l": "Amundi Smart Overnight Return UCITS ETF USD Hedged Acc",
+      "x": 1,
+      "yield": "accumulating",
+      "quoteCurrency": "USD",
+      "hedged": true,
+      "hedgeTo": "USD",
+      "provider": "Amundi",
+      "d": "The Amundi Smart Overnight Return UCITS ETF USD Hedged Acc tracks the performance of its benchmark, the €STR (Euro Short-Term Rate) index, regardless of market direction.",
+      "searchableTerms": [
+        "monetario",
+        "liquidità",
+        "overnight",
+        "parcheggio",
+        "estr coperto in dollari",
+        "monetario coperto in dollari",
+        "smtc"
+      ]
+    },
+    {
+      "_id": "LU1459802168",
+      "isin": "LU1459802168",
+      "symbol": "TIP1S.SW",
+      "k": "ETF_BD",
+      "l": "UBS Core BBG TIPS 1-10 UCITS ETF hCHF acc",
+      "x": 2,
+      "yield": "accumulating",
+      "quoteCurrency": "CHF",
+      "hedged": true,
+      "hedgeTo": "CHF",
+      "provider": "UBS",
+      "d": "US Treasury inflation-protected securities with 1-10 year maturity exposure hedged to CHF; accumulating share class.",
+      "searchableTerms": [
+        "inflazione",
+        "inflation linked",
+        "tips coperti in franchi",
+        "inflazione stati uniti",
+        "tip1s"
+      ]
+    },
+    {
+      "_id": "LU1650488494",
+      "isin": "LU1650488494",
+      "symbol": "LYQ3.XETRA",
+      "k": "ETF_BD",
+      "l": "Amundi Euro Government Bond 3-5Y UCITS ETF",
+      "x": 2,
+      "yield": "accumulating",
+      "quoteCurrency": "EUR",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "Amundi",
+      "d": "Euro-denominated eurozone government bonds with 3-5 year maturity exposure tracking Bloomberg Euro Treasury 50bn 3-5 Year Bond.",
+      "searchableTerms": [
+        "intermedia",
+        "intermedio",
+        "intermedie",
+        "intermedi",
+        "eurozona tre cinque anni",
+        "lyq3"
+      ]
+    },
+    {
+      "_id": "LU1681044993",
+      "isin": "LU1681044993",
+      "symbol": "CSWCHF.SW",
+      "k": "ETF_EQ",
+      "l": "MSCI Switzerland",
+      "x": 3,
+      "yield": "accumulating",
+      "quoteCurrency": "CHF",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "Amundi",
+      "d": "Swiss equities exposure (MSCI Switzerland), UCITS ETF (CHF share class, accumulating).",
+      "searchableTerms": [
+        "domestico",
+        "home bias",
+        "svizzera",
+        "svizzero",
+        "cswchf"
+      ]
+    },
+    {
+      "_id": "LU1681048630",
+      "isin": "LU1681048630",
+      "symbol": "GLUX.XETRA",
+      "k": "ETF_EQ",
+      "l": "Global Luxury",
+      "x": 4,
+      "yield": "accumulating",
+      "quoteCurrency": "EUR",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "Amundi",
+      "d": "Sector: global luxury goods companies (Amundi Global Luxury UCITS ETF).",
+      "searchableTerms": [
+        "lusso",
+        "beni di lusso",
+        "luxury goods",
+        "glux"
+      ],
+      "preferenceThemeIds": [
+        "luxury"
+      ]
+    },
+    {
+      "_id": "LU2233156582",
+      "isin": "LU2233156582",
+      "symbol": "PRAB.XETRA",
+      "k": "ETF_BD",
+      "l": "Amundi Prime Euro Government Bond 0-1Y UCITS ETF Acc",
+      "x": 1,
+      "yield": "accumulating",
+      "quoteCurrency": "EUR",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "Amundi",
+      "d": "Euro-denominated investment-grade government bonds issued by Eurozone countries with remaining maturities up to one year; accumulating share class.",
+      "searchableTerms": [
+        "breve",
+        "brevi",
+        "brevissimo",
+        "brevissimi",
+        "eurozona fino a un anno",
+        "prab"
+      ]
+    },
+    {
+      "_id": "LU2244387457",
+      "isin": "LU2244387457",
+      "symbol": "ASRE.XETRA",
+      "k": "ETF_BD",
+      "l": "BNP Paribas Easy JPM ESG EMU Government Bond IG 3-5Y UCITS ETF",
+      "x": 2,
+      "yield": "accumulating",
+      "quoteCurrency": "EUR",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "BNP Paribas",
+      "d": "Eurozone investment-grade government bonds with ESG screen and 3-5 year maturity exposure tracking J.P. Morgan ESG EMU Government Bond IG 3-5 Year.",
+      "searchableTerms": [
+        "intermedia",
+        "intermedio",
+        "intermedie",
+        "intermedi",
+        "eurozona esg",
+        "emu esg",
+        "asre"
+      ]
+    },
+    {
+      "_id": "LU3168133059",
+      "isin": "LU3168133059",
+      "symbol": "SMCH.SW",
+      "k": "ETF_MM",
+      "l": "Amundi Smart Overnight Return UCITS ETF CHF Hedged Acc",
+      "x": 1,
+      "yield": "accumulating",
+      "quoteCurrency": "CHF",
+      "hedged": true,
+      "hedgeTo": "CHF",
+      "provider": "Amundi",
+      "d": "CHF-hedged money-market exposure to the compounded €STR strategy; the CHF share-class benchmark uses SARON; indirect replication; accumulating share class.",
+      "searchableTerms": [
+        "monetario",
+        "liquidità",
+        "overnight",
+        "parcheggio",
+        "saron",
+        "liquidità in franchi",
+        "monetario coperto in franchi",
+        "smch"
+      ]
+    },
+    {
+      "_id": "NL0010273215",
+      "isin": "NL0010273215",
+      "symbol": "ASML.AS",
+      "k": "STOCK",
+      "l": "ASML Holding N.V.",
+      "x": 5,
+      "yield": "n/a",
+      "quoteCurrency": "EUR",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "ASML Holding N.V.",
+      "d": "Single stock (large/mega-cap).",
+      "searchableTerms": [
+        "asml",
+        "litografia per semiconduttori"
+      ]
+    },
+    {
+      "_id": "US02079K3059",
+      "isin": "US02079K3059",
+      "symbol": "GOOGL.US",
+      "k": "STOCK",
+      "l": "Alphabet Inc. (Class A)",
+      "x": 5,
+      "yield": "n/a",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "Alphabet Inc.",
+      "d": "Single stock (large/mega-cap).",
+      "searchableTerms": [
+        "google",
+        "googl",
+        "alphabet"
+      ]
+    },
+    {
+      "_id": "US0231351067",
+      "isin": "US0231351067",
+      "symbol": "AMZN.US",
+      "k": "STOCK",
+      "l": "Amazon.com, Inc.",
+      "x": 5,
+      "yield": "n/a",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "Amazon.com, Inc.",
+      "d": "Single stock (large/mega-cap).",
+      "searchableTerms": [
+        "amazon",
+        "amzn"
+      ]
+    },
+    {
+      "_id": "US0378331005",
+      "isin": "US0378331005",
+      "symbol": "AAPL.US",
+      "k": "STOCK",
+      "l": "Apple Inc.",
+      "x": 5,
+      "yield": "n/a",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "Apple Inc.",
+      "d": "Single stock (large/mega-cap).",
+      "searchableTerms": [
+        "apple",
+        "aapl"
+      ]
+    },
+    {
+      "_id": "US0846707026",
+      "isin": "US0846707026",
+      "symbol": "BRK-B.US",
+      "k": "STOCK",
+      "l": "Berkshire Hathaway Inc. (Class B)",
+      "x": 5,
+      "yield": "n/a",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "Berkshire Hathaway Inc.",
+      "d": "Single stock (large/mega-cap).",
+      "searchableTerms": [
+        "berkshire hathaway",
+        "berkshire",
+        "warren buffett",
+        "brk-b"
+      ]
+    },
+    {
+      "_id": "US30303M1027",
+      "isin": "US30303M1027",
+      "symbol": "META.US",
+      "k": "STOCK",
+      "l": "Meta Platforms, Inc.",
+      "x": 5,
+      "yield": "n/a",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "Meta Platforms, Inc.",
+      "d": "Single stock (large/mega-cap).",
+      "searchableTerms": [
+        "meta",
+        "facebook",
+        "instagram"
+      ]
+    },
+    {
+      "_id": "US36828A1016",
+      "isin": "US36828A1016",
+      "symbol": "GEV.US",
+      "k": "STOCK",
+      "l": "GE Vernova Inc.",
+      "x": 5,
+      "yield": "n/a",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "GE Vernova Inc.",
+      "d": "GE Vernova Inc. is an energy enterprise primarily engaged in generating electricity.",
+      "searchableTerms": [
+        "ge vernova",
+        "gev",
+        "generazione elettrica",
+        "reti elettriche"
+      ]
+    },
+    {
+      "_id": "US46625H1005",
+      "isin": "US46625H1005",
+      "symbol": "JPM.US",
+      "k": "STOCK",
+      "l": "JPMorgan Chase & Co.",
+      "x": 5,
+      "yield": "n/a",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "JPMorgan Chase & Co.",
+      "d": "JPMorgan Chase & Co. operates as a bank and financial holding company in the United States, rest of North America, Europe, the Middle East, Africa, the Asia Pacific, Latin America, and the Caribbean.",
+      "searchableTerms": [
+        "jpmorgan",
+        "jp morgan",
+        "jpm",
+        "banca statunitense"
+      ]
+    },
+    {
+      "_id": "US4781601046",
+      "isin": "US4781601046",
+      "symbol": "JNJ.US",
+      "k": "STOCK",
+      "l": "Johnson & Johnson",
+      "x": 5,
+      "yield": "n/a",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "Johnson & Johnson",
+      "d": "Single stock (large/mega-cap).",
+      "searchableTerms": [
+        "johnson and johnson",
+        "johnson johnson",
+        "jnj"
+      ]
+    },
+    {
+      "_id": "US5949181045",
+      "isin": "US5949181045",
+      "symbol": "MSFT.US",
+      "k": "STOCK",
+      "l": "Microsoft Corporation",
+      "x": 5,
+      "yield": "n/a",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "Microsoft Corporation",
+      "d": "Single stock (large/mega-cap).",
+      "searchableTerms": [
+        "microsoft",
+        "msft"
+      ]
+    },
+    {
+      "_id": "US67066G1040",
+      "isin": "US67066G1040",
+      "symbol": "NVDA.US",
+      "k": "STOCK",
+      "l": "NVIDIA Corporation",
+      "x": 5,
+      "yield": "n/a",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "NVIDIA Corporation",
+      "d": "Single stock (large/mega-cap).",
+      "searchableTerms": [
+        "nvidia",
+        "nvda",
+        "gpu",
+        "chip grafici"
+      ]
+    },
+    {
+      "_id": "US84615Q1031",
+      "isin": "US84615Q1031",
+      "symbol": "SPCX.US",
+      "k": "STOCK",
+      "l": "Space Exploration Technologies Corp.",
+      "x": 5,
+      "yield": "n/a",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "Space Exploration Technologies Corp.",
+      "d": "Space Exploration Technologies Corp., doing business as SpaceX, engages in the design, manufacture, and launch of rockets and spacecraft. It provides satellite communication services.",
+      "searchableTerms": [
+        "spacex",
+        "space x",
+        "starlink",
+        "razzi spaziali",
+        "spcx"
+      ]
+    },
+    {
+      "_id": "US8740541094",
+      "isin": "US8740541094",
+      "symbol": "TTWO.US",
+      "k": "STOCK",
+      "l": "Take-Two Interactive Software Inc",
+      "x": 5,
+      "yield": "n/a",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "Take-Two Interactive Software Inc",
+      "d": "Take-Two Interactive Software, Inc. develops, publishes, and markets interactive entertainment solutions for consumers worldwide.",
+      "searchableTerms": [
+        "take two",
+        "take-two",
+        "ttwo",
+        "videogiochi",
+        "gaming"
+      ]
+    },
+    {
+      "_id": "US88160R1014",
+      "isin": "US88160R1014",
+      "symbol": "TSLA.US",
+      "k": "STOCK",
+      "l": "Tesla, Inc.",
+      "x": 5,
+      "yield": "n/a",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "Tesla, Inc.",
+      "d": "Single stock (large/mega-cap).",
+      "searchableTerms": [
+        "tesla",
+        "tsla",
+        "veicoli elettrici",
+        "auto elettrica"
+      ]
+    },
+    {
+      "_id": "US92826C8394",
+      "isin": "US92826C8394",
+      "symbol": "V.US",
+      "k": "STOCK",
+      "l": "Visa Inc.",
+      "x": 5,
+      "yield": "n/a",
+      "quoteCurrency": "USD",
+      "hedged": false,
+      "hedgeTo": null,
+      "provider": "Visa Inc.",
+      "d": "Single stock (large/mega-cap).",
+      "searchableTerms": [
+        "visa",
+        "pagamenti elettronici"
+      ]
+    }
+  ],
+  "memberships": [
+    {
+      "categoryId": "BD_GOV_INTERMEDIATE_OPT",
+      "isin": "CH0016999846",
+      "rank": 7,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-1",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_GOV_LONG_TILT",
+      "isin": "CH0016999861",
+      "rank": 4,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-2",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "STOCK_LARGE_OPT",
+      "isin": "CH0038863350",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-3",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_GOV_SHORT_CORE",
+      "isin": "CH0102530786",
+      "rank": 6,
+      "enabled": true,
+      "riskLabel": "low",
+      "_id": "membership-4",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "CM_GOLD_OPT",
+      "isin": "CH0104136285",
+      "rank": 4,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-5",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_CORP_IG_OPT",
+      "isin": "CH0226976816",
+      "rank": 3,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-6",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "CASH_MMF_CORE",
+      "isin": "CH1415798458",
+      "rank": 4,
+      "enabled": true,
+      "riskLabel": "low",
+      "_id": "membership-7",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "STOCK_LARGE_OPT",
+      "isin": "DE0007164600",
+      "rank": 14,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-8",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "STOCK_LARGE_OPT",
+      "isin": "DK0062498333",
+      "rank": 12,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-9",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "STOCK_LARGE_OPT",
+      "isin": "FR0000121014",
+      "rank": 9,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-10",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "CASH_MMF_CORE",
+      "isin": "FR0010510800",
+      "rank": 3,
+      "enabled": true,
+      "riskLabel": "low",
+      "_id": "membership-11",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "ALT_CRYPTO_ETP_SAT",
+      "isin": "GB00BJYDH287",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-12",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "ALT_CRYPTO_ETP_SAT",
+      "isin": "GB00BJYDH394",
+      "rank": 2,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-13",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "CASH_ULTRASHORT_OPT",
+      "isin": "IE0004WPSAM9",
+      "rank": 5,
+      "enabled": true,
+      "riskLabel": "low",
+      "_id": "membership-14",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_DEV_WORLD_CORE",
+      "isin": "IE0005POVJH8",
+      "rank": 5,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-15",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_DEV_EXUS_OPT",
+      "isin": "IE0006WW1TQ4",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-16",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_EUROPE_BROAD_OPT",
+      "isin": "IE0008F9FCT2",
+      "rank": 3,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-17",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_CORP_IG_OPT",
+      "isin": "IE00098ZGGO6",
+      "rank": 7,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-18",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_CORP_IG_OPT",
+      "isin": "IE000AK4O3W6",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-19",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_THEME_SAT",
+      "isin": "IE000D8FCSD8",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-20",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_US_BROAD_OPT",
+      "isin": "IE000FSN19U2",
+      "rank": 3,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-21",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_THEME_SAT",
+      "isin": "IE000M7V94E1",
+      "rank": 16,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-22",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "CASH_MMF_CORE",
+      "isin": "IE000QVOGR82",
+      "rank": 7,
+      "enabled": true,
+      "riskLabel": "low",
+      "_id": "membership-23",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "CASH_ULTRASHORT_OPT",
+      "isin": "IE000RHYOR04",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "low",
+      "_id": "membership-24",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_SECTOR_SAT",
+      "isin": "IE000U9ODG19",
+      "rank": 12,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-25",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "CASH_MMF_CORE",
+      "isin": "IE000WNEYKM1",
+      "rank": 6,
+      "enabled": true,
+      "riskLabel": "low",
+      "_id": "membership-26",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_THEME_SAT",
+      "isin": "IE000YU9K6K2",
+      "rank": 15,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-27",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_CORP_IG_OPT",
+      "isin": "IE00B00FV011",
+      "rank": 5,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-28",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_INFLATION_LINKED_TILT",
+      "isin": "IE00B0M62X26",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-29",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_GOV_SHORT_CORE",
+      "isin": "IE00B14X4S71",
+      "rank": 5,
+      "enabled": true,
+      "riskLabel": "low",
+      "_id": "membership-30",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_REIT_OPT",
+      "isin": "IE00B1FZS350",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-31",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_THEME_SAT",
+      "isin": "IE00B1FZS467",
+      "rank": 13,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-32",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_GOV_INTERMEDIATE_OPT",
+      "isin": "IE00B1FZS681",
+      "rank": 4,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-33",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_GOV_INTERMEDIATE_OPT",
+      "isin": "IE00B1FZS798",
+      "rank": 6,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-34",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_GOV_LONG_TILT",
+      "isin": "IE00B1FZS913",
+      "rank": 3,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-35",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_GOV_INTERMEDIATE_OPT",
+      "isin": "IE00B1FZSB30",
+      "rank": 8,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-36",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_INFLATION_LINKED_TILT",
+      "isin": "IE00B1FZSC47",
+      "rank": 2,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-37",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_INFLATION_LINKED_TILT",
+      "isin": "IE00B1FZSD53",
+      "rank": 3,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-38",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_THEME_SAT",
+      "isin": "IE00B1TXK627",
+      "rank": 8,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-39",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_THEME_SAT",
+      "isin": "IE00B1XNHC34",
+      "rank": 6,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-40",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_EM_DEBT_SAT",
+      "isin": "IE00B2NPKV68",
+      "rank": 3,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-41",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_CORP_IG_OPT",
+      "isin": "IE00B3F81R35",
+      "rank": 6,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-42",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_GOV_SHORT_CORE",
+      "isin": "IE00B3VTMJ91",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "low",
+      "_id": "membership-43",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_GOV_INTERMEDIATE_OPT",
+      "isin": "IE00B3VTN290",
+      "rank": 10,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-44",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_DEV_SMALL_CAP_TILT",
+      "isin": "IE00B3VWM098",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-45",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_DEV_SMALL_CAP_TILT",
+      "isin": "IE00B3VWMM18",
+      "rank": 2,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-46",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_GOV_INTERMEDIATE_OPT",
+      "isin": "IE00B3VWN393",
+      "rank": 9,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-47",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_ALL_WORLD_CORE",
+      "isin": "IE00B3YLTY66",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-48",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_JAPAN_BROAD_OPT",
+      "isin": "IE00B42Z5J44",
+      "rank": 2,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-49",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_DEV_WORLD_CORE",
+      "isin": "IE00B441G979",
+      "rank": 4,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-50",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_EUROPE_BROAD_OPT",
+      "isin": "IE00B4K48X80",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-51",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_DEV_WORLD_CORE",
+      "isin": "IE00B4L5Y983",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-52",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_EM_CORE",
+      "isin": "IE00B4L5YC18",
+      "rank": 2,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-53",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_JAPAN_BROAD_OPT",
+      "isin": "IE00B4L5YX21",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-54",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "CM_GOLD_OPT",
+      "isin": "IE00B4ND3602",
+      "rank": 3,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-55",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_GOV_SHORT_CORE",
+      "isin": "IE00B4WXJK79",
+      "rank": 7,
+      "enabled": true,
+      "riskLabel": "low",
+      "_id": "membership-56",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_DEV_WORLD_CORE",
+      "isin": "IE00B4X9L533",
+      "rank": 3,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-57",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_PACIFIC_EX_JAPAN_OPT",
+      "isin": "IE00B52MJY50",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-58",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_HOME_BIAS_OPT",
+      "isin": "IE00B539F030",
+      "rank": 2,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-59",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_THEME_SAT",
+      "isin": "IE00B53SZB19",
+      "rank": 11,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-60",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "CM_GOLD_OPT",
+      "isin": "IE00B579F325",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-61",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_US_BROAD_OPT",
+      "isin": "IE00B5BMR087",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-62",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_US_BROAD_OPT",
+      "isin": "IE00B6YX5C33",
+      "rank": 2,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-63",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_GOV_LONG_TILT",
+      "isin": "IE00B6YX5L24",
+      "rank": 5,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-64",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_DEV_WORLD_CORE",
+      "isin": "IE00B8BVCK12",
+      "rank": 2,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-65",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_FACTOR_MINVOL_TILT",
+      "isin": "IE00B8FHGS14",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-66",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_JAPAN_BROAD_OPT",
+      "isin": "IE00B8J37J31",
+      "rank": 3,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-67",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_HIGH_YIELD_SAT",
+      "isin": "IE00B8KQFS66",
+      "rank": 4,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-68",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_HIGH_YIELD_SAT",
+      "isin": "IE00B988C465",
+      "rank": 2,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-69",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_EM_DEBT_SAT",
+      "isin": "IE00B9M6RS56",
+      "rank": 5,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-70",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_CORP_IG_OPT",
+      "isin": "IE00B9M6SJ31",
+      "rank": 2,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-71",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "CASH_ULTRASHORT_OPT",
+      "isin": "IE00BCRY6227",
+      "rank": 4,
+      "enabled": true,
+      "riskLabel": "low",
+      "_id": "membership-72",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "CASH_ULTRASHORT_OPT",
+      "isin": "IE00BCRY6441",
+      "rank": 3,
+      "enabled": true,
+      "riskLabel": "low",
+      "_id": "membership-73",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "CASH_ULTRASHORT_OPT",
+      "isin": "IE00BCRY6557",
+      "rank": 2,
+      "enabled": true,
+      "riskLabel": "low",
+      "_id": "membership-74",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_GLOBAL_AGG_CORE",
+      "isin": "IE00BD1JRY91",
+      "rank": 3,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-75",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_GOV_LONG_TILT",
+      "isin": "IE00BD8PGZ49",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-76",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_GLOBAL_AGG_CORE",
+      "isin": "IE00BDBRDM35",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-77",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_GOV_GLOBAL_CORE",
+      "isin": "IE00BDFK3H31",
+      "rank": 2,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-78",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "CM_BROAD_OPT",
+      "isin": "IE00BDFL4P12",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-79",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_THEME_SAT",
+      "isin": "IE00BDVPNG13",
+      "rank": 2,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-80",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_REIT_OPT",
+      "isin": "IE00BDZVHD04",
+      "rank": 2,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-81",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "CM_BROAD_OPT",
+      "isin": "IE00BF0V4615",
+      "rank": 4,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-82",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_HIGH_YIELD_SAT",
+      "isin": "IE00BF3N7094",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-83",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_DEV_SMALL_CAP_TILT",
+      "isin": "IE00BF4RFH31",
+      "rank": 3,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-84",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_GLOBAL_AGG_CORE",
+      "isin": "IE00BF540Y54",
+      "rank": 4,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-85",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_EM_DEBT_SAT",
+      "isin": "IE00BFM6TD65",
+      "rank": 4,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-86",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_FACTOR_VALUE_TILT_OPT",
+      "isin": "IE00BFYTYS33",
+      "rank": 2,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-87",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_EM_DEBT_SAT",
+      "isin": "IE00BFZPF546",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-88",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_THEME_SAT",
+      "isin": "IE00BG0J4C88",
+      "rank": 4,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-89",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_GLOBAL_AGG_CORE",
+      "isin": "IE00BG47KH54",
+      "rank": 2,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-90",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_THEME_SAT",
+      "isin": "IE00BGBN6P67",
+      "rank": 5,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-91",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_GOV_INTERMEDIATE_OPT",
+      "isin": "IE00BGJWWV33",
+      "rank": 3,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-92",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_GOV_SHORT_CORE",
+      "isin": "IE00BGSF1X88",
+      "rank": 3,
+      "enabled": true,
+      "riskLabel": "low",
+      "_id": "membership-93",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_THEME_SAT",
+      "isin": "IE00BJ5JPG56",
+      "rank": 14,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-94",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_GOV_SHORT_CORE",
+      "isin": "IE00BJXRT698",
+      "rank": 8,
+      "enabled": true,
+      "riskLabel": "low",
+      "_id": "membership-95",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_ALL_WORLD_CORE",
+      "isin": "IE00BK5BQT80",
+      "rank": 2,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-96",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_EM_CORE",
+      "isin": "IE00BK5BR733",
+      "rank": 3,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-97",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_GOV_SHORT_CORE",
+      "isin": "IE00BK7XZ629",
+      "rank": 4,
+      "enabled": true,
+      "riskLabel": "low",
+      "_id": "membership-98",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_GOV_GLOBAL_CORE",
+      "isin": "IE00BK7Y2P34",
+      "rank": 4,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-99",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_EM_CORE",
+      "isin": "IE00BKM4GZ66",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-100",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_INFLATION_LINKED_TILT",
+      "isin": "IE00BKPT2S34",
+      "rank": 5,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-101",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_GOV_GLOBAL_CORE",
+      "isin": "IE00BKT6FT27",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-102",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_FACTOR_QUALITY_TILT",
+      "isin": "IE00BL0BMZ89",
+      "rank": 2,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-103",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_THEME_SAT",
+      "isin": "IE00BLR6Q544",
+      "rank": 12,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-104",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_SECTOR_SAT",
+      "isin": "IE00BM67HT60",
+      "rank": 2,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-105",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_SECTOR_SAT",
+      "isin": "IE00BMC38736",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-106",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_GOV_GLOBAL_CORE",
+      "isin": "IE00BMDBMM96",
+      "rank": 3,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-107",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_US_BROAD_OPT",
+      "isin": "IE00BNGJJT35",
+      "rank": 4,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-108",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_FACTOR_QUALITY_TILT",
+      "isin": "IE00BP3QZ601",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-109",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_FACTOR_MOMENTUM_TILT_OPT",
+      "isin": "IE00BP3QZ825",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-110",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_FACTOR_VALUE_TILT_OPT",
+      "isin": "IE00BP3QZB59",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-111",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_GOV_LONG_TILT",
+      "isin": "IE00BSKRJZ44",
+      "rank": 2,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-112",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_DEV_SMALL_CAP_TILT",
+      "isin": "IE00BSPLC298",
+      "rank": 5,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-113",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_DEV_SMALL_CAP_TILT",
+      "isin": "IE00BSPLC413",
+      "rank": 4,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-114",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_EUROPE_BROAD_OPT",
+      "isin": "IE00BWK1SP74",
+      "rank": 2,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-115",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_ALL_WORLD_CORE",
+      "isin": "IE00BYM11K57",
+      "rank": 4,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-116",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_ALL_WORLD_CORE",
+      "isin": "IE00BYM11L64",
+      "rank": 3,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-117",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_GOV_INTERMEDIATE_OPT",
+      "isin": "IE00BYSZ5R67",
+      "rank": 11,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-118",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_SECTOR_SAT",
+      "isin": "IE00BYTRR640",
+      "rank": 10,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-119",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_SECTOR_SAT",
+      "isin": "IE00BYTRR756",
+      "rank": 7,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-120",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_SECTOR_SAT",
+      "isin": "IE00BYTRR863",
+      "rank": 5,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-121",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_SECTOR_SAT",
+      "isin": "IE00BYTRR970",
+      "rank": 4,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-122",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_SECTOR_SAT",
+      "isin": "IE00BYTRRB94",
+      "rank": 3,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-123",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_SECTOR_SAT",
+      "isin": "IE00BYTRRC02",
+      "rank": 6,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-124",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_SECTOR_SAT",
+      "isin": "IE00BYTRRF33",
+      "rank": 9,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-125",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_SECTOR_SAT",
+      "isin": "IE00BYTRRG40",
+      "rank": 11,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-126",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_SECTOR_SAT",
+      "isin": "IE00BYTRRH56",
+      "rank": 8,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-127",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_ALL_WORLD_CORE",
+      "isin": "IE00BYVDRF92",
+      "rank": 5,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-128",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_CORP_IG_OPT",
+      "isin": "IE00BYXYYJ35",
+      "rank": 4,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-129",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_EM_DEBT_SAT",
+      "isin": "IE00BYXYYK40",
+      "rank": 2,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-130",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_HIGH_YIELD_SAT",
+      "isin": "IE00BYXYYL56",
+      "rank": 3,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-131",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_US_AGG_OPT",
+      "isin": "IE00BYXYYM63",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-132",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_FACTOR_DIVIDEND_INCOME_TILT_OPT",
+      "isin": "IE00BYYHSQ67",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-133",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "CM_BROAD_OPT",
+      "isin": "IE00BYYLVJ24",
+      "rank": 3,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-134",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "CM_BROAD_OPT",
+      "isin": "IE00BYYLVK39",
+      "rank": 2,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-135",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_THEME_SAT",
+      "isin": "IE00BYZK4552",
+      "rank": 3,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-136",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_THEME_SAT",
+      "isin": "IE00BYZK4776",
+      "rank": 9,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-137",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_GLOBAL_AGG_CORE",
+      "isin": "IE00BZ043R46",
+      "rank": 5,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-138",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_FACTOR_DIVIDEND_INCOME_TILT_OPT",
+      "isin": "IE00BZ56RG20",
+      "rank": 2,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-139",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_THEME_SAT",
+      "isin": "IE00BZCQB185",
+      "rank": 10,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-140",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "CM_GOLD_OPT",
+      "isin": "JE00B1VS3770",
+      "rank": 2,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-141",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_HOME_BIAS_OPT",
+      "isin": "LU0274211480",
+      "rank": 4,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-142",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_HOME_BIAS_OPT",
+      "isin": "LU0274212538",
+      "rank": 3,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-143",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_GOV_INTERMEDIATE_OPT",
+      "isin": "LU0290356954",
+      "rank": 5,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-144",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "CASH_MMF_CORE",
+      "isin": "LU0290358497",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "low",
+      "_id": "membership-145",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "CASH_MMF_CORE",
+      "isin": "LU1248511575",
+      "rank": 2,
+      "enabled": true,
+      "riskLabel": "low",
+      "_id": "membership-146",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_INFLATION_LINKED_TILT",
+      "isin": "LU1459802168",
+      "rank": 4,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-147",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_GOV_INTERMEDIATE_OPT",
+      "isin": "LU1650488494",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-148",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_HOME_BIAS_OPT",
+      "isin": "LU1681044993",
+      "rank": 1,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-149",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "EQ_THEME_SAT",
+      "isin": "LU1681048630",
+      "rank": 7,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-150",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_GOV_SHORT_CORE",
+      "isin": "LU2233156582",
+      "rank": 2,
+      "enabled": true,
+      "riskLabel": "low",
+      "_id": "membership-151",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "BD_GOV_INTERMEDIATE_OPT",
+      "isin": "LU2244387457",
+      "rank": 2,
+      "enabled": true,
+      "riskLabel": "medium",
+      "_id": "membership-152",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "CASH_MMF_CORE",
+      "isin": "LU3168133059",
+      "rank": 5,
+      "enabled": true,
+      "riskLabel": "low",
+      "_id": "membership-153",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "STOCK_LARGE_OPT",
+      "isin": "NL0010273215",
+      "rank": 5,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-154",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "STOCK_LARGE_OPT",
+      "isin": "US02079K3059",
+      "rank": 2,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-155",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "STOCK_LARGE_OPT",
+      "isin": "US0231351067",
+      "rank": 3,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-156",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "STOCK_LARGE_OPT",
+      "isin": "US0378331005",
+      "rank": 4,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-157",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "STOCK_LARGE_OPT",
+      "isin": "US0846707026",
+      "rank": 6,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-158",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "STOCK_LARGE_OPT",
+      "isin": "US30303M1027",
+      "rank": 10,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-159",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "STOCK_LARGE_OPT",
+      "isin": "US36828A1016",
+      "rank": 7,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-160",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "STOCK_LARGE_OPT",
+      "isin": "US46625H1005",
+      "rank": 18,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-161",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "STOCK_LARGE_OPT",
+      "isin": "US4781601046",
+      "rank": 8,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-162",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "STOCK_LARGE_OPT",
+      "isin": "US5949181045",
+      "rank": 11,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-163",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "STOCK_LARGE_OPT",
+      "isin": "US67066G1040",
+      "rank": 13,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-164",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "STOCK_LARGE_OPT",
+      "isin": "US84615Q1031",
+      "rank": 15,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-165",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "STOCK_LARGE_OPT",
+      "isin": "US8740541094",
+      "rank": 19,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-166",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "STOCK_LARGE_OPT",
+      "isin": "US88160R1014",
+      "rank": 16,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-167",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    },
+    {
+      "categoryId": "STOCK_LARGE_OPT",
+      "isin": "US92826C8394",
+      "rank": 17,
+      "enabled": true,
+      "riskLabel": "high",
+      "_id": "membership-168",
+      "setId": "universe_set_default_v1",
+      "taxonomyId": "universe_taxonomy_v2_1"
+    }
+  ]
+}

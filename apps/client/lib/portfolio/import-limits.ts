@@ -1,0 +1,1 @@
+export const MIN_RECOMMENDED_IMPORT_AMOUNT = 500;

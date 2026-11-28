@@ -1,0 +1,52 @@
+{
+  "name": "@unmatt/server",
+  "version": "0.1.0",
+  "description": "Local Unmatt engine",
+  "main": "local-server.cjs",
+  "engines": {
+    "node": ">=22.0.0 <26.0.0"
+  },
+  "volta": {
+    "node": "22.21.1"
+  },
+  "scripts": {
+    "test": "jest --runInBand --silent"
+  },
+  "keywords": [
+    "node",
+    "node.js",
+    "boilerplate",
+    "generator",
+    "express",
+    "rest",
+    "api",
+    "mongodb",
+    "mongoose",
+    "es6",
+    "es7",
+    "es8",
+    "es9",
+    "jest",
+    "travis",
+    "docker",
+    "joi",
+    "eslint",
+    "prettier"
+  ],
+  "dependencies": {
+    "axios": "^1.21.1",
+    "dotenv": "^10.0.0",
+    "express": "^4.22.3",
+    "joi": "^17.13.3",
+    "jsonwebtoken": "^9.0.3",
+    "mongodb": "^3.7.4",
+    "multer": "^2.5.0",
+    "pdf-parse": "^1.1.1",
+    "winston": "^3.2.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0"
+  },
+  "private": true
+}
