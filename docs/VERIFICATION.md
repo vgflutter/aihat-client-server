@@ -22,7 +22,7 @@ The [cross-platform checks](https://github.com/vgflutter/aihat-client-server/act
 
 The [desktop pipeline](https://github.com/vgflutter/aihat-client-server/actions/runs/46088012263) produced macOS and Windows installers. Its **packaged Windows application startup check passed**: it launched the actual bundled executable, displayed the local dashboard, opened API settings and the 168-instrument universe, and checked renderer isolation. This does not exercise the interactive Windows installer wizard or a signed update.
 
-Tagged preview releases publish the resulting installers and SHA-256 checksums. Packaging alone is kept distinct from the native execution checks above.
+The [published preview v0.1.0-preview.1](https://github.com/vgflutter/aihat-client-server/releases/tag/v0.1.0-preview.1) was built at `3abcc2f`. Its [release pipeline](https://github.com/vgflutter/aihat-client-server/actions/runs/46088539715) and [cross-platform checks](https://github.com/vgflutter/aihat-client-server/actions/runs/46088537313) all passed, including another Windows packaged execution check. Downloadable macOS ARM64 and Windows x64 installers include SHA-256 checksums. The public manifest was checked against GitHub asset digests; Windows asset names are normalized to match update metadata. Packaging alone is kept distinct from the native execution checks above.
 
 ## Explicitly authorized live provider check
 

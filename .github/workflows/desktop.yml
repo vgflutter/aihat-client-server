@@ -44,7 +44,7 @@ jobs:
             release/*.zip
             release/*.exe
             release/*.blockmap
-            release/*.yml
+            release/latest*.yml
           retention-days: 30
   publish:
     if: startsWith(github.ref, 'refs/tags/')
@@ -66,6 +66,11 @@ jobs:
         shell: bash
         run: |
           cd installers
+          for asset in *; do
+            if [[ "$asset" == *" "* ]]; then
+              mv -- "$asset" "${asset// /-}"
+            fi
+          done
           sha256sum *.dmg *.zip *.exe > SHA256SUMS.txt
           cat > /tmp/release-notes.md <<'NOTES'
           Prima preview installabile di Unmatt Local per macOS Apple Silicon e Windows x64.
