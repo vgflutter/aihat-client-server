@@ -26,6 +26,12 @@ jobs:
       - run: npm run dist -- --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - if: runner.os == 'Windows'
+        name: Verify packaged Windows application
+        shell: pwsh
+        run: |
+          $env:UNMATT_DESKTOP_EXECUTABLE = Join-Path $PWD 'release/win-unpacked/Unmatt.exe'
+          npm run test:desktop
       - uses: actions/upload-artifact@v4
         with:
           name: unmatt-preview-${{ runner.os }}-${{ runner.arch }}
