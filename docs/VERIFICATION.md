@@ -16,6 +16,14 @@ This is an installable preview, not a claim of completed regulatory review or a 
 | Runtime dependency audit        | `npm audit --omit=dev`: **0 known vulnerabilities**                                                                                                                                                                                         |
 | Lint                            | No errors. Warnings remain in retained upstream React effects/memoization and are tracked separately from the migration. New runtime and exchange code is formatted with Prettier.                                                          |
 
+## GitHub Actions verification
+
+The [cross-platform checks](https://github.com/vgflutter/aihat-client-server/actions/runs/46088011972) passed on **Windows, macOS and Linux** at commit `40e61a4`: TypeScript, all 1,694 automated tests, production build and runtime dependency audit. Linux also passed the browser QA (23 checks without the private live-result fixture).
+
+The [desktop pipeline](https://github.com/vgflutter/aihat-client-server/actions/runs/46088012263) produced macOS and Windows installers. Its **packaged Windows application startup check passed**: it launched the actual bundled executable, displayed the local dashboard, opened API settings and the 168-instrument universe, and checked renderer isolation. This does not exercise the interactive Windows installer wizard or a signed update.
+
+Tagged preview releases publish the resulting installers and SHA-256 checksums. Packaging alone is kept distinct from the native execution checks above.
+
 ## Explicitly authorized live provider check
 
 The existing credentials were read only into memory. The check created a synthetic investor profile, generated a portfolio against the **full bundled 168-instrument universe**, saved it locally and reopened it. The resulting proposal contained **3 holdings with a total target weight of 100%** and a pinned universe package/hash. Both profile and generation endpoints returned HTTP 200.
@@ -25,7 +33,7 @@ The synthetic archive was removed afterward. Provider credentials were not writt
 ## Distribution limits
 
 - macOS build is a local unsigned preview. Signing/notarization and a real signed update must be exercised before stable distribution.
-- Windows checks and installer generation are configured in GitHub Actions. A Windows build is not equivalent to testing installation and execution on a Windows computer.
+- Windows packaged execution passed on a GitHub-hosted Windows runner. Interactive installation on a personal Windows computer and a signed update remain to be exercised.
 - Single-operator local projects are supported. A shared enterprise service with simultaneous operators, roles and central administration is future work.
 - The full universe-management interface and native mobile packages are future phases.
 - OpenAI is the implemented LLM provider. Changing vendors requires a tested adapter.

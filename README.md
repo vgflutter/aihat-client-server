@@ -29,7 +29,9 @@ Academy, giornale, pubblicità, affiliazioni, directory broker, richieste al con
 
 ## Installazione desktop
 
-Le build vengono prodotte dalla workflow `Build desktop` nelle Actions di questo repository, avviabile manualmente o con un tag di versione. Gli installer preview si scaricano dagli artifact della workflow. La pubblicazione di release firmate è una fase successiva. Non usare binari provenienti da altri siti.
+Scarica gli installer preview dalla [pagina Releases](https://github.com/vgflutter/aihat-client-server/releases): `.dmg` per macOS Apple Silicon e `.exe` per Windows x64. Gli installer includono client, server e runtime; non serve installare Node.js. Le preview sono non firmate.
+
+La workflow `Build desktop`, avviabile manualmente o con un tag di versione, verifica e produce gli installer. I tag pubblicano una prerelease con checksum SHA-256. La pubblicazione di release firmate è una fase successiva. Non usare binari provenienti da altri siti.
 
 Apri Unmatt e vai in **Importazioni e API**:
 

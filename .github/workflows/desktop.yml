@@ -2,8 +2,6 @@ name: Build desktop
 on:
   workflow_dispatch:
   push:
-    branches: [main]
-    paths-ignore: ["docs/**", "**/*.md"]
     tags: ["v*"]
 permissions:
   contents: read
@@ -32,6 +30,12 @@ jobs:
         run: |
           $env:UNMATT_DESKTOP_EXECUTABLE = Join-Path $PWD 'release/win-unpacked/Unmatt.exe'
           npm run test:desktop
+      - if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: packaged-windows-checks
+          path: artifacts/desktop/
+          retention-days: 30
       - uses: actions/upload-artifact@v4
         with:
           name: unmatt-preview-${{ runner.os }}-${{ runner.arch }}
@@ -42,3 +46,39 @@ jobs:
             release/*.blockmap
             release/*.yml
           retention-days: 30
+  publish:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: unmatt-preview-*
+          path: installers
+          merge-multiple: true
+      - name: Publish downloadable preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          cd installers
+          sha256sum *.dmg *.zip *.exe > SHA256SUMS.txt
+          cat > /tmp/release-notes.md <<'NOTES'
+          Prima preview installabile di Unmatt Local per macOS Apple Silicon e Windows x64.
+
+          - Client e server inclusi; archivio SQLite sul dispositivo, senza account Unmatt.
+          - Progetti distinti, profilo investitore, generazione e revisione dei portafogli con il motore originale.
+          - Configurazione delle proprie API OpenAI ed EODHD in “Importazioni e API”.
+          - Universo iniziale globale di 168 strumenti; importazione/esportazione e backup cifrati.
+
+          Scarica il file `.dmg` per macOS Apple Silicon oppure `.exe` per Windows x64. Il file `.zip` è l'alternativa macOS. Le credenziali API non sono incluse.
+
+          **Preview non firmata:** firma, notarizzazione e aggiornamenti firmati devono essere completati prima della distribuzione stabile. Non è una versione aziendale multioperatore. Il gestore completo dell'universo è previsto nella fase due.
+
+          I test automatici e l'avvio del pacchetto Windows sono verificati dalla pipeline. Per dettagli, dati esterni, limiti e prove reali del motore consulta README e docs/VERIFICATION.md nel repository.
+          NOTES
+          gh release create "$RELEASE_TAG" ./* --title "Unmatt Local — $RELEASE_TAG" --notes-file /tmp/release-notes.md --prerelease --verify-tag
