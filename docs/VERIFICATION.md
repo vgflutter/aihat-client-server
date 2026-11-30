@@ -34,6 +34,12 @@ Local checks passed: TypeScript, 16 archive/API tests, 86 engine suites / 1,678 
 
 The [0.1.1 preview release](https://github.com/vgflutter/aihat-client-server/releases/tag/v0.1.1-preview.1) is published from `b5055f4`. Both the [cross-platform checks](https://github.com/vgflutter/aihat-client-server/actions/runs/46392959599) and [installer pipeline](https://github.com/vgflutter/aihat-client-server/actions/runs/46392962313) passed. The macOS runner independently passed strict bundle/DMG verification and packaged native execution with 168 instruments and renderer isolation. Windows packaged execution also passed. All three public installer URLs and their SHA-256 manifest entries were verified after publication. The old release now identifies its macOS defect and points to 0.1.1.
 
+## Automatic model routing — 0.1.2, 2026-11-30
+
+The model input and global model setting were removed. The original engine mapping is restored: `gpt-5-mini` for risk-profile commentary, portfolio chat and interest-rate checks; `gpt-5.6-terra` for construction, adaptations, rebalance and diagnosis. Visual import keeps its original Terra model. Existing encrypted credentials remain usable; old model preferences and inherited `UNMATT_AI_MODEL` overrides have no effect. The connection check verifies access to every unique model in the engine routing table.
+
+Local validation passed: TypeScript, **18 local/API tests**, **86 engine suites / 1,679 tests** (1,697 automated tests total), production build, **26 browser checks**, strict app/DMG signature verification and packaged macOS execution. Regression checks cover the legacy encrypted settings format, key preservation, rejected model access, absence of the GUI input/request field and purpose-specific routing despite an old global override. Native QA uses its own temporary user-data directory. These tests do not make paid provider calls; the earlier live-provider result below used the old all-mini preview and is historical evidence, not a new Terra generation check.
+
 ## Explicitly authorized live provider check
 
 The existing credentials were read only into memory. The check created a synthetic investor profile, generated a portfolio against the **full bundled 168-instrument universe**, saved it locally and reopened it. The resulting proposal contained **3 holdings with a total target weight of 100%** and a pinned universe package/hash. Both profile and generation endpoints returned HTTP 200.

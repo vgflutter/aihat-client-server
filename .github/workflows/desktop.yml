@@ -77,7 +77,7 @@ jobs:
           cat > /tmp/release-notes.md <<'NOTES'
           Preview installabile di Unmatt Local per macOS Apple Silicon e Windows x64.
 
-          Questa versione corregge la firma incompleta del bundle macOS della 0.1.0. La pipeline verifica la firma completa, il contenuto del DMG e l’avvio del pacchetto.
+          La selezione dei modelli AI segue la logica originale per funzione. La configurazione richiede soltanto le chiavi API; le vecchie preferenze globali del modello vengono ignorate conservando le credenziali. La pipeline verifica firma, contenuto del DMG e avvio dei pacchetti macOS e Windows.
 
           - Client e server inclusi; archivio SQLite sul dispositivo, senza account Unmatt.
           - Progetti distinti, profilo investitore, generazione e revisione dei portafogli con il motore originale.

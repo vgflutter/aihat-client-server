@@ -22,6 +22,7 @@ async function main() {
     delete environment.ELECTRON_RUN_AS_NODE;
     application = await _electron.launch({
       executablePath: executable,
+      args: [`--user-data-dir=${directory}`],
       env: environment,
       timeout: 60000,
     });
@@ -39,6 +40,10 @@ async function main() {
       .getByRole("link", { name: "Importazioni e API", exact: true })
       .click();
     await page.getByLabel("Chiave API OpenAI").waitFor();
+    assert.equal(await page.getByLabel("Modello", { exact: true }).count(), 0);
+    await page
+      .getByText(/Unmatt seleziona automaticamente il modello/)
+      .waitFor();
     await page
       .getByRole("link", { name: "Universo investibile", exact: true })
       .click();

@@ -70,6 +70,19 @@ describe('AI model routing by portfolio purpose', () => {
       expect.any(Object)
     );
   });
+  test('ignores a legacy global override and preserves purpose-specific routing', async () => {
+    const previous = process.env.UNMATT_AI_MODEL;
+    process.env.UNMATT_AI_MODEL = 'gpt-5-mini';
+    try {
+      await AIService.getInstance().invokeAI({ purpose: 'create_portfolio' }, 'test prompt', 'test system');
+      expect(axios.post.mock.calls[0][1].model).toBe('gpt-5.6-terra');
+      expect(AIService.resolveModel({ purpose: 'risk_profile' })).toBe('gpt-5-mini');
+      expect(AIService.getRequiredModels().sort()).toEqual(['gpt-5-mini', 'gpt-5.6-terra'].sort());
+    } finally {
+      if (previous === undefined) delete process.env.UNMATT_AI_MODEL;
+      else process.env.UNMATT_AI_MODEL = previous;
+    }
+  });
   test('keeps gpt-5-mini as the default when no purpose is known', async () => {
     await AIService.getInstance().invokeAI(undefined, 'test prompt', 'test system');
     expect(axios.post).toHaveBeenCalledWith(

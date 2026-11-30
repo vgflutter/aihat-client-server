@@ -55,9 +55,24 @@ async function main() {
       .getByRole("link", { name: "Importazioni e API", exact: true })
       .click();
     await page.getByLabel("Chiave API OpenAI").waitFor();
+    assert.equal(await page.getByLabel("Modello", { exact: true }).count(), 0);
+    await page
+      .getByText(/Unmatt seleziona automaticamente il modello/)
+      .waitFor();
+    checks++;
     await page.getByLabel("Chiave API OpenAI").fill("qa-placeholder-not-real");
     await page.getByLabel("Token API EODHD").fill("qa-placeholder-not-real");
+    const settingsRequest = page.waitForRequest(
+      (request) =>
+        request.url().endsWith("/api/local/settings") &&
+        request.method() === "POST",
+    );
     await page.getByRole("button", { name: "Salva configurazione" }).click();
+    assert.equal(
+      Object.hasOwn((await settingsRequest).postDataJSON(), "model"),
+      false,
+    );
+    checks++;
     await page
       .getByRole("status")
       .filter({ hasText: "Configurazione salvata" })

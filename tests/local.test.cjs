@@ -134,6 +134,47 @@ test("backups authenticate ciphertext and passphrase, restore all projects and c
   assert.throws(() => db.restoreArchive(corrupt));
   assert.equal(await db.collection("positions").countDocuments(), 1);
 });
+test("legacy encrypted model preferences are ignored while both credentials survive reload and save", () => {
+  const directory = fs.mkdtempSync(
+    path.join(os.tmpdir(), "unmatt-legacy-settings-"),
+  );
+  const key = crypto.randomBytes(32);
+  try {
+    const iv = crypto.randomBytes(12);
+    const cipher = crypto.createCipheriv("aes-256-gcm", key, iv);
+    const old = {
+      openaiKey: "legacy-test-key",
+      eodhdKey: "legacy-test-token",
+      model: "gpt-5-mini",
+    };
+    const encrypted = Buffer.concat([
+      cipher.update(JSON.stringify(old)),
+      cipher.final(),
+    ]);
+    fs.writeFileSync(
+      path.join(directory, "credentials.enc"),
+      Buffer.concat([iv, cipher.getAuthTag(), encrypted]),
+    );
+    const store = new SecretStore(directory, key);
+    assert.deepEqual(store.get(), {
+      openaiKey: old.openaiKey,
+      eodhdKey: old.eodhdKey,
+    });
+    assert.deepEqual(store.status(), {
+      llmConfigured: true,
+      eodhdConfigured: true,
+    });
+    store.save({ model: "another-obsolete-override" });
+    const reopened = new SecretStore(directory, key);
+    assert.deepEqual(reopened.get(), {
+      openaiKey: old.openaiKey,
+      eodhdKey: old.eodhdKey,
+    });
+    assert.equal(Object.hasOwn(reopened.values, "model"), false);
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true });
+  }
+});
 test("portfolio edits preserve prior versions and the universe snapshot", async () => {
   const id = new ObjectId();
   await db.collection("portfolios").insertOne({

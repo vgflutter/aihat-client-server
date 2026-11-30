@@ -22,7 +22,7 @@ Portfolio creation stores the universe package and hash in its metadata. Updatin
 
 ## Provider configuration
 
-The existing OpenAI Responses integration is retained. `UNMATT_AI_MODEL` overrides the legacy purpose-to-model defaults, so the model chosen in the app is actually used. Provider abstraction beyond OpenAI is future work; an API described as “OpenAI compatible” is not automatically compatible with the retained engine.
+The existing OpenAI Responses integration and original purpose-to-model routing are retained. The UI configures credentials only; it has no model selector or global override. `risk_profile`, `portfolio_chat` and `interest_rates_check` use `gpt-5-mini`; construction, adaptations, rebalance and diagnosis use `gpt-5.6-terra`. Old saved model preferences and inherited `UNMATT_AI_MODEL` values are ignored without removing credentials. The connection check verifies access to every model required by the same routing table. Provider abstraction beyond OpenAI is future work; an API described as “OpenAI compatible” is not automatically compatible with the retained engine.
 
 EODHD identification, pricing, FX, composition, history and cache logic are retained. No additional provider keys are required for the included financial workflows. Availability still depends on each provider’s plan.
 

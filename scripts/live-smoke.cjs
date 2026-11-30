@@ -26,12 +26,10 @@ async function main() {
     get: () => ({
       openaiKey: credentials.OPENAI_API_KEY,
       eodhdKey: credentials.EODHD_API_TOKEN,
-      model: process.env.UNMATT_LIVE_MODEL || "gpt-5-mini",
     }),
     status: () => ({
       llmConfigured: true,
       eodhdConfigured: true,
-      model: process.env.UNMATT_LIVE_MODEL || "gpt-5-mini",
     }),
   };
   const { app } =
@@ -150,7 +148,15 @@ async function main() {
       throw Error("Saved portfolio cannot be reopened");
     const report = {
       ok: true,
-      model: secrets.get().model,
+      models: {
+        profile: require("../apps/server/src/services/ai.service").resolveModel(
+          { purpose: "risk_profile" },
+        ),
+        generation:
+          require("../apps/server/src/services/ai.service").resolveModel({
+            purpose: "create_portfolio",
+          }),
+      },
       profile: profileResult,
       generation: created,
       archive: "temporary synthetic archive removed",

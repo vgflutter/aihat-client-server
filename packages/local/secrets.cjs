@@ -27,17 +27,21 @@ class SecretStore {
       : {};
   }
   get() {
-    return { ...this.values };
+    const values = { ...this.values };
+    // Older previews stored one global model. Credentials remain usable, but
+    // model selection now belongs exclusively to the financial engine.
+    delete values.model;
+    return values;
   }
   save(values) {
-    this.values = { ...this.values, ...values };
+    this.values = { ...this.get(), ...values };
+    delete this.values.model;
     atomicWrite(this.file, seal(JSON.stringify(this.values), this.key));
   }
   status() {
     return {
       llmConfigured: !!this.values.openaiKey,
       eodhdConfigured: !!this.values.eodhdKey,
-      model: this.values.model || "gpt-5-mini",
     };
   }
 }

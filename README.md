@@ -39,9 +39,9 @@ La firma ad hoc controlla l'integrità ma non identifica uno sviluppatore approv
 
 Apri Unmatt e vai in **Importazioni e API**:
 
-1. Inserisci la chiave OpenAI e un modello abilitato sul tuo account. La configurazione iniziale propone `gpt-5-mini`.
+1. Inserisci la chiave OpenAI. Unmatt sceglie automaticamente il modello per ciascuna funzione, secondo la logica originale: `gpt-5-mini` per profilo/chat/controllo tassi e `gpt-5.6-terra` per generazione, adattamento, ribilanciamento e diagnosi. Non è richiesta una scelta del modello.
 2. Inserisci il token EODHD. Verifica che il piano copra gli strumenti e i dati necessari, inclusi fondamentali/composizioni quando richiesti.
-3. Salva e verifica le connessioni. La verifica riconosce le credenziali, ma non garantisce la copertura di ogni endpoint.
+3. Salva e verifica le connessioni. La verifica OpenAI controlla l’accesso a entrambi i modelli utilizzati; non garantisce credito disponibile o il successo delle future elaborazioni. La copertura EODHD dipende dal piano.
    In **Universo investibile → Aggiorna dati EODHD** puoi caricare i metadati dei fondi con il tuo account. I costi dei prodotti vengono inoltre aggiornati quando apri un portafoglio, se il fornitore li rende disponibili.
 4. Completa il profilo investitore e crea o importa un portafoglio.
 

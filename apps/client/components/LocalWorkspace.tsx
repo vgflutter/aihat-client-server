@@ -17,7 +17,7 @@ type State = {
   version: string;
   projectId: string;
   projects: { _id: string; name: string }[];
-  settings: { llmConfigured: boolean; eodhdConfigured: boolean; model: string };
+  settings: { llmConfigured: boolean; eodhdConfigured: boolean };
   universe: {
     name: string;
     version: string;
@@ -93,7 +93,6 @@ export default function LocalWorkspace({
   const [keys, setKeys] = useState({
       openaiKey: "",
       eodhdKey: "",
-      model: "gpt-5-mini",
     }),
     [projectName, setProjectName] = useState(""),
     [universe, setUniverse] = useState<Universe | null>(null),
@@ -109,7 +108,6 @@ export default function LocalWorkspace({
   const refresh = useCallback(async () => {
     const s = await api("/api/local/state");
     setState(s);
-    setKeys((k) => ({ ...k, model: s.settings.model }));
     const p = await api("/api/bff/portfolio");
     setPortfolios(p.portfolioList || []);
     if (section === "universo") setUniverse(await api("/api/local/universe"));
@@ -453,17 +451,10 @@ export default function LocalWorkspace({
                     }
                   />
                 </label>
-                <label>
-                  Modello
-                  <input
-                    value={keys.model}
-                    onChange={(e) =>
-                      setKeys({ ...keys, model: e.target.value })
-                    }
-                    required
-                    pattern="[a-zA-Z0-9._:\-]+"
-                  />
-                </label>
+                <p>
+                  Unmatt seleziona automaticamente il modello in base
+                  all’operazione, secondo la logica del motore finanziario.
+                </p>
                 <div className="local-actions">
                   <button
                     type="button"

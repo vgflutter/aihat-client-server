@@ -59,7 +59,7 @@ function normalizeChatGptSetup(aiSetup, context = {}) {
     ...setup,
     engine: 'chatgpt',
     ...(purpose ? { purpose } : {}),
-    model: process.env.UNMATT_AI_MODEL || mappedModel || DEFAULT_OPENAI_MODEL,
+    model: mappedModel || DEFAULT_OPENAI_MODEL,
   };
 }
 
@@ -97,6 +97,10 @@ class AIService {
     }
 
     return null;
+  }
+
+  static getRequiredModels() {
+    return [...new Set([DEFAULT_OPENAI_MODEL, ...Object.values(AI_MODEL_BY_PURPOSE)])];
   }
 
   static resolveModel(aiSetup, context = {}) {

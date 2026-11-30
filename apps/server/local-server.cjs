@@ -59,7 +59,7 @@ async function createLocalApp({
     const s = secrets.get();
     if (s.openaiKey) process.env.OPENAI_API_KEY = s.openaiKey;
     if (s.eodhdKey) process.env.EODHD_API_TOKEN = s.eodhdKey;
-    process.env.UNMATT_AI_MODEL = s.model || "gpt-5-mini";
+    delete process.env.UNMATT_AI_MODEL; // Ignore the global override from older previews.
   }
   delete process.env.OPENAI_API_KEY;
   delete process.env.EODHD_API_TOKEN;
@@ -96,7 +96,11 @@ async function createLocalApp({
     res.redirect("/");
   });
   app.get("/health", (_req, res) =>
-    res.json({ status: "ok", application: "unmatt-local", version: "0.1.0" }),
+    res.json({
+      status: "ok",
+      application: "unmatt-local",
+      version: require("../../package.json").version,
+    }),
   );
   // Backend requests are authenticated by short-lived, signed BFF tokens.
   app.use("/api/v1", requireInternalJwt, async (req, res, next) => {
@@ -199,11 +203,9 @@ async function createLocalApp({
       !validId(id) ||
       !(await db.collection("local_projects").findOne({ _id: id }))
     )
-      return res
-        .status(404)
-        .json({
-          error: "Progetto non trovato. Riapri il progetto dalla panoramica.",
-        });
+      return res.status(404).json({
+        error: "Progetto non trovato. Riapri il progetto dalla panoramica.",
+      });
     req.headers.cookie = (req.headers.cookie || "")
       .split(";")
       .filter((c) => !c.trim().startsWith("unmatt_project="))
@@ -230,7 +232,7 @@ async function createLocalApp({
         .toArray();
       const universe = await currentUniverse(db);
       res.json({
-        version: "0.1.0",
+        version: require("../../package.json").version,
         settings: secrets.status(),
         projectId: req.localProject,
         projects,
@@ -300,14 +302,6 @@ async function createLocalApp({
           values[field] = req.body[field].trim();
         }
       }
-      if (req.body.model !== undefined) {
-        if (
-          typeof req.body.model !== "string" ||
-          !/^[a-zA-Z0-9._:-]{1,100}$/.test(req.body.model)
-        )
-          return res.status(400).json({ error: "Nome modello non valido" });
-        values.model = req.body.model;
-      }
       secrets.save(values);
       delete process.env.OPENAI_API_KEY;
       delete process.env.EODHD_API_TOKEN;
@@ -323,15 +317,28 @@ async function createLocalApp({
       const provider = req.body.provider;
       let response;
       if (provider === "llm" && s.openaiKey) {
-        response = await fetch(
-          `https://api.openai.com/v1/models/${encodeURIComponent(
-            s.model || "gpt-5-mini",
-          )}`,
-          {
-            headers: { Authorization: `Bearer ${s.openaiKey}` },
-            signal: AbortSignal.timeout(12000),
-          },
+        const models = await Promise.all(
+          require("./src/services/ai.service")
+            .getRequiredModels()
+            .map(async (model) => {
+              const result = await fetch(
+                `https://api.openai.com/v1/models/${encodeURIComponent(model)}`,
+                {
+                  headers: { Authorization: `Bearer ${s.openaiKey}` },
+                  signal: AbortSignal.timeout(12000),
+                },
+              );
+              return { model, ok: result.ok, status: result.status };
+            }),
         );
+        const unavailable = models.filter((model) => !model.ok);
+        return res.status(unavailable.length ? 422 : 200).json({
+          ok: unavailable.length === 0,
+          models,
+          message: unavailable.length
+            ? `Non è stato possibile verificare l’accesso a: ${unavailable.map((item) => `${item.model} (HTTP ${item.status})`).join(", ")}. Controlla i permessi della chiave e del progetto OpenAI.`
+            : "Chiave riconosciuta. Accesso ai modelli usati da Unmatt verificato; disponibilità e utilizzo dipendono dal tuo account OpenAI.",
+        });
       } else if (provider === "eodhd" && s.eodhdKey) {
         const url = new URL("https://eodhd.com/api/user");
         url.searchParams.set("api_token", s.eodhdKey);

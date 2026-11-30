@@ -95,10 +95,18 @@ test("settings are encrypted, can be removed, and never returned in state", asyn
     .send({
       openaiKey: "fake-local-test-key",
       eodhdKey: "fake-local-test-token",
-      model: "gpt-5-mini",
+      model: "obsolete-global-model",
     });
   assert.equal(r.status, 200);
   assert.equal(r.body.llmConfigured, true);
+  assert.equal(Object.hasOwn(r.body, "model"), false);
+  assert.equal(Object.hasOwn(secrets.get(), "model"), false);
+  const ai = require("../apps/server/src/services/ai.service");
+  assert.equal(
+    ai.resolveModel({ purpose: "create_portfolio" }),
+    "gpt-5.6-terra",
+  );
+  assert.equal(ai.resolveModel({ purpose: "risk_profile" }), "gpt-5-mini");
   assert(!JSON.stringify(r.body).includes("fake-local"));
   const state = await request(app)
     .get("/api/local/state")
@@ -114,6 +122,42 @@ test("settings are encrypted, can be removed, and never returned in state", asyn
     .set("Cookie", cookie)
     .send({ openaiKey: null, eodhdKey: null });
   assert.equal(secrets.status().llmConfigured, false);
+});
+test("OpenAI verification checks every engine model and reports missing access without disclosing keys", async () => {
+  const originalFetch = globalThis.fetch;
+  const calls = [];
+  let rejectTerra = true;
+  secrets.save({ openaiKey: "fake-verification-key" });
+  globalThis.fetch = async (input) => {
+    const model = decodeURIComponent(new URL(input).pathname.split("/").pop());
+    calls.push(model);
+    return new Response("{}", {
+      status: rejectTerra && model === "gpt-5.6-terra" ? 403 : 200,
+    });
+  };
+  try {
+    const failure = await request(app)
+      .post("/api/local/settings/verify")
+      .set("Cookie", cookie)
+      .send({ provider: "llm" });
+    assert.equal(failure.status, 422);
+    assert.equal(failure.body.ok, false);
+    assert.match(failure.body.message, /gpt-5.6-terra.*403/);
+    assert.deepEqual(calls.sort(), ["gpt-5-mini", "gpt-5.6-terra"].sort());
+    assert(!JSON.stringify(failure.body).includes("fake-verification-key"));
+    rejectTerra = false;
+    const success = await request(app)
+      .post("/api/local/settings/verify")
+      .set("Cookie", cookie)
+      .send({ provider: "llm" });
+    assert.equal(success.status, 200);
+    assert.equal(success.body.ok, true);
+    assert.equal(success.body.models.length, 2);
+    assert(!JSON.stringify(success.body).includes("fake-verification-key"));
+  } finally {
+    globalThis.fetch = originalFetch;
+    secrets.save({ openaiKey: "" });
+  }
 });
 test("project contexts isolate investor profiles and universe imports", async () => {
   const created = await request(app)
