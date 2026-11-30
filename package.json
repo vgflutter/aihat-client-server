@@ -1,6 +1,6 @@
 {
   "name": "unmatt-local",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Unmatt: portfolio generation and analysis on your own computer",
   "main": "apps/desktop/main.cjs",
@@ -16,8 +16,8 @@
     "start": "node scripts/start.cjs",
     "build": "npm run build --workspace apps/client",
     "desktop": "electron .",
-    "dist": "npm run build && electron-builder",
-    "dist:dir": "npm run build && electron-builder --dir",
+    "dist": "node scripts/dist.cjs",
+    "dist:dir": "node scripts/dist.cjs --dir",
     "test": "npm run test:local && npm run test:engine",
     "test:local": "node --test tests/*.test.cjs",
     "test:engine": "npm run test --workspace apps/server -- --runInBand",
@@ -26,7 +26,8 @@
     "check": "npm run typecheck && npm test && npm run build",
     "test:live": "node scripts/live-smoke.cjs",
     "lint": "npm run lint --workspace apps/client",
-    "test:desktop": "node scripts/desktop-qa.cjs"
+    "test:desktop": "node scripts/desktop-qa.cjs",
+    "verify:mac": "node scripts/verify-macos.cjs"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
@@ -87,7 +88,9 @@
         "zip"
       ],
       "category": "public.app-category.finance",
-      "hardenedRuntime": true
+      "hardenedRuntime": false,
+      "identity": "-",
+      "notarize": false
     },
     "win": {
       "target": [

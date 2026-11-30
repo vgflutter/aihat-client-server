@@ -24,16 +24,18 @@ jobs:
       - run: npm run dist -- --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - if: runner.os == 'macOS'
+        name: Verify packaged macOS application
+        run: npm run test:desktop
       - if: runner.os == 'Windows'
         name: Verify packaged Windows application
         shell: pwsh
         run: |
           $env:UNMATT_DESKTOP_EXECUTABLE = Join-Path $PWD 'release/win-unpacked/Unmatt.exe'
           npm run test:desktop
-      - if: runner.os == 'Windows'
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
-          name: packaged-windows-checks
+          name: packaged-checks-${{ runner.os }}
           path: artifacts/desktop/
           retention-days: 30
       - uses: actions/upload-artifact@v4
@@ -73,7 +75,9 @@ jobs:
           done
           sha256sum *.dmg *.zip *.exe > SHA256SUMS.txt
           cat > /tmp/release-notes.md <<'NOTES'
-          Prima preview installabile di Unmatt Local per macOS Apple Silicon e Windows x64.
+          Preview installabile di Unmatt Local per macOS Apple Silicon e Windows x64.
+
+          Questa versione corregge la firma incompleta del bundle macOS della 0.1.0. La pipeline verifica la firma completa, il contenuto del DMG e l’avvio del pacchetto.
 
           - Client e server inclusi; archivio SQLite sul dispositivo, senza account Unmatt.
           - Progetti distinti, profilo investitore, generazione e revisione dei portafogli con il motore originale.
@@ -82,7 +86,7 @@ jobs:
 
           Scarica il file `.dmg` per macOS Apple Silicon oppure `.exe` per Windows x64. Il file `.zip` è l'alternativa macOS. Le credenziali API non sono incluse.
 
-          **Preview non firmata:** firma, notarizzazione e aggiornamenti firmati devono essere completati prima della distribuzione stabile. Non è una versione aziendale multioperatore. Il gestore completo dell'universo è previsto nella fase due.
+          **Preview:** macOS ha una firma ad hoc verificata, senza identità Apple Developer ID e notarizzazione. Firma di distribuzione e aggiornamenti firmati devono essere completati prima della distribuzione stabile. Non è una versione aziendale multioperatore. Il gestore completo dell'universo è previsto nella fase due.
 
           I test automatici e l'avvio del pacchetto Windows sono verificati dalla pipeline. Per dettagli, dati esterni, limiti e prove reali del motore consulta README e docs/VERIFICATION.md nel repository.
           NOTES

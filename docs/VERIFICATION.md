@@ -1,4 +1,4 @@
-# Preview verification — 2026-11-28
+# Preview verification — updated 2026-11-30
 
 This is an installable preview, not a claim of completed regulatory review or a signed stable release.
 
@@ -12,7 +12,7 @@ This is an installable preview, not a claim of completed regulatory review or a 
 | Production build                | Next.js production build passed; all retained financial pages and BFF routes compiled                                                                                                                                                       |
 | Browser QA                      | **24 checks passed**, desktop 1440×1000 and responsive 390×844; settings, secret non-disclosure, universe exchange, project changes, two-tab context safety, investor/wizard, real-result presentation, encrypted backup and overflow       |
 | Native macOS package            | Packaged application launched and closed successfully on Apple Silicon with **Electron 45.5.0 / Node 24.22.3**; local client/server, universe table and provider-settings screen verified; renderer has no Node or process access           |
-| macOS installer                 | DMG and ZIP preview produced locally; no signing identity was available                                                                                                                                                                     |
+| macOS installer                 | 0.1.1 DMG and ZIP produced with complete ad-hoc signatures; strict bundle and mounted-DMG verification passed; no Apple Developer ID certificate is available                                                                               |
 | Runtime dependency audit        | `npm audit --omit=dev`: **0 known vulnerabilities**                                                                                                                                                                                         |
 | Lint                            | No errors. Warnings remain in retained upstream React effects/memoization and are tracked separately from the migration. New runtime and exchange code is formatted with Prettier.                                                          |
 
@@ -24,6 +24,14 @@ The [desktop pipeline](https://github.com/vgflutter/aihat-client-server/actions/
 
 The [published preview v0.1.0-preview.1](https://github.com/vgflutter/aihat-client-server/releases/tag/v0.1.0-preview.1) was built at `3abcc2f`. Its [release pipeline](https://github.com/vgflutter/aihat-client-server/actions/runs/46088539715) and [cross-platform checks](https://github.com/vgflutter/aihat-client-server/actions/runs/46088537313) all passed, including another Windows packaged execution check. Downloadable macOS ARM64 and Windows x64 installers include SHA-256 checksums. The public manifest was checked against GitHub asset digests; Windows asset names are normalized to match update metadata. Packaging alone is kept distinct from the native execution checks above.
 
+## macOS installation regression — 2026-11-30
+
+The downloaded 0.1.0 app in `/Applications` carried only an incomplete linker ad-hoc signature (`Identifier=Electron`, no sealed resources). `codesign --verify --deep --strict` failed with “code has no resources but signature indicates they must be present”. Direct executable startup tests had missed this; they were not a Gatekeeper/downloaded-installation test.
+
+Version 0.1.1 explicitly requests a complete ad-hoc signature and disables hardened runtime for this preview. `verify:mac` now rejects the old bundle, verifies all nested code and sealed resources in the rebuilt app, verifies the disk image and mounts it read-only to verify the enclosed app. Packaging fails on verification failure. Desktop QA also verifies the signature before launching, and CI now runs native execution checks on macOS as well as Windows.
+
+Local checks passed: TypeScript, 16 archive/API tests, 86 engine suites / 1,678 tests, production build, strict app/DMG signature verification and packaged native execution. The first native retry waited on macOS credential storage after the identity changed; the subsequent isolated run passed. The corrected local bundle was installed in `/Applications`, verified again and visibly opened on the dashboard. The previous app was retained in the ignored `artifacts/install-backup` directory. User archives and credentials were not replaced. No global Gatekeeper setting or quarantine override was applied. This is not evidence of notarized distribution on another computer.
+
 ## Explicitly authorized live provider check
 
 The existing credentials were read only into memory. The check created a synthetic investor profile, generated a portfolio against the **full bundled 168-instrument universe**, saved it locally and reopened it. The resulting proposal contained **3 holdings with a total target weight of 100%** and a pinned universe package/hash. Both profile and generation endpoints returned HTTP 200.
@@ -32,7 +40,7 @@ The synthetic archive was removed afterward. Provider credentials were not writt
 
 ## Distribution limits
 
-- macOS build is a local unsigned preview. Signing/notarization and a real signed update must be exercised before stable distribution.
+- macOS 0.1.1 has a complete ad-hoc signature, not a trusted Apple Developer ID identity. It is not notarized. Downloaded builds may still require per-app macOS approval; the locally built application was installed and opened successfully. Developer ID signing/notarization and a real signed update remain required for stable distribution.
 - Windows packaged execution passed on a GitHub-hosted Windows runner. Interactive installation on a personal Windows computer and a signed update remain to be exercised.
 - Single-operator local projects are supported. A shared enterprise service with simultaneous operators, roles and central administration is future work.
 - The full universe-management interface and native mobile packages are future phases.
@@ -47,7 +55,7 @@ npm test
 npm run build
 npx playwright install chromium
 npm run test:e2e
-npm run dist:dir
+npm run dist -- --publish never
 npm run test:desktop
 ```
 

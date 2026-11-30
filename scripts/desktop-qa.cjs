@@ -8,8 +8,13 @@ async function main() {
     process.env.UNMATT_DESKTOP_EXECUTABLE ||
     path.join(
       __dirname,
-      "../release/mac-arm64/Unmatt.app/Contents/MacOS/Unmatt",
+      `../release/${process.arch === "arm64" ? "mac-arm64" : "mac"}/Unmatt.app/Contents/MacOS/Unmatt`,
     );
+  if (process.platform === "darwin") {
+    require("./verify-macos.cjs").verifyBundle(
+      path.resolve(path.dirname(executable), "../.."),
+    );
+  }
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "unmatt-desktop-"));
   let application;
   try {
@@ -69,9 +74,13 @@ async function main() {
     );
   } finally {
     if (application) {
-      const child=application.process();
-      const timer=setTimeout(()=>child.kill("SIGTERM"),7000);
-      try { await application.close(); } finally { clearTimeout(timer); }
+      const child = application.process();
+      const timer = setTimeout(() => child.kill("SIGTERM"), 7000);
+      try {
+        await application.close();
+      } finally {
+        clearTimeout(timer);
+      }
     }
     fs.rmSync(directory, { recursive: true, force: true });
   }

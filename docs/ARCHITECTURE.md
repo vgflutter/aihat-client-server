@@ -36,6 +36,6 @@ This is single-operator local authentication, not enterprise identity management
 
 ## Distribution
 
-macOS/Windows use the same client/server code. Native CI builds the platform installer. Preview artifacts may be unsigned. Stable distribution requires signing/notarization and an exercised update path. Updating dependencies and rebuilding Electron remains an ongoing maintenance requirement.
+macOS/Windows use the same client/server code. Native CI builds the platform installer and runs packaged execution checks on macOS and Windows. macOS previews explicitly use an ad-hoc identity with hardened runtime disabled; full bundle signatures and the app inside the DMG must pass strict codesign verification. This proves bundle integrity, not Apple Developer ID trust or notarization. Stable distribution requires a Developer ID identity, hardened runtime, notarization and an exercised signed update path. Do not bypass the strict bundle checks for a preview. Updating dependencies and rebuilding Electron remains an ongoing maintenance requirement.
 
 Mobile generation is future work. This repository does not claim that the Node runtime can be copied unchanged onto iOS/Android. Contracts and policy modules can be shared with a later mobile or dedicated server runtime.

@@ -10,7 +10,7 @@ Unmatt Local riunisce client e server in un’applicazione desktop per macOS e W
 
 Prima versione **preview**. Il motore deriva da Unmatt e conserva le regole finanziarie, i controlli di fattibilità e la validazione delle proposte. Il software non esegue ordini sul broker. La valutazione normativa per i diversi usi è aperta: installazione locale e licenza open source non costituiscono un’esenzione automatica.
 
-Le build preview non firmate sono destinate alla valutazione. Firma macOS/Windows e notarizzazione devono essere configurate prima di distribuire aggiornamenti automatici a utenti finali. Il menu di aggiornamento è predisposto, ma richiede release pubblicate compatibili e firmate.
+Le build preview sono destinate alla valutazione. macOS usa una firma **ad hoc completa e verificata**, senza certificato Apple Developer ID e senza notarizzazione. Windows non ha ancora una firma di distribuzione. Certificati, notarizzazione e aggiornamenti firmati devono essere completati prima della distribuzione stabile. Il menu di aggiornamento è predisposto, ma il percorso di aggiornamento firmato resta da verificare.
 
 ## Funzioni incluse
 
@@ -29,9 +29,13 @@ Academy, giornale, pubblicità, affiliazioni, directory broker, richieste al con
 
 ## Installazione desktop
 
-Scarica gli installer preview dalla [pagina Releases](https://github.com/vgflutter/aihat-client-server/releases): `.dmg` per macOS Apple Silicon e `.exe` per Windows x64. Gli installer includono client, server e runtime; non serve installare Node.js. Le preview sono non firmate.
+Scarica gli installer preview dalla [pagina Releases](https://github.com/vgflutter/aihat-client-server/releases): `.dmg` per macOS Apple Silicon e `.exe` per Windows x64. Gli installer includono client, server e runtime; non serve installare Node.js. La preview macOS ha una firma ad hoc; non è ancora notarizzata da Apple.
 
 La workflow `Build desktop`, avviabile manualmente o con un tag di versione, verifica e produce gli installer. I tag pubblicano una prerelease con checksum SHA-256. La pubblicazione di release firmate è una fase successiva. Non usare binari provenienti da altri siti.
+
+La versione macOS 0.1.0 aveva una firma del bundle incompleta e poteva mostrare “è danneggiato e non può essere aperto”. Usa la **0.1.1 o successiva**. Ora la distribuzione verifica la firma dell'app e della copia contenuta nel DMG prima di pubblicare. L'avvio diretto di un eseguibile non sostituisce questo controllo.
+
+La firma ad hoc controlla l'integrità ma non identifica uno sviluppatore approvato da Apple. Per le build non notarizzate macOS può ancora richiedere un'autorizzazione specifica per l'app; consulta la [guida Apple](https://support.apple.com/en-us/102445). Non è necessario disattivare Gatekeeper globalmente.
 
 Apri Unmatt e vai in **Importazioni e API**:
 
