@@ -335,9 +335,11 @@ async function createLocalApp({
         return res.status(unavailable.length ? 422 : 200).json({
           ok: unavailable.length === 0,
           models,
-          message: unavailable.length
-            ? `Non è stato possibile verificare l’accesso a: ${unavailable.map((item) => `${item.model} (HTTP ${item.status})`).join(", ")}. Controlla i permessi della chiave e del progetto OpenAI.`
-            : "Chiave riconosciuta. Accesso ai modelli usati da Unmatt verificato; disponibilità e utilizzo dipendono dal tuo account OpenAI.",
+          message: unavailable.some((model) => model.status === 401)
+            ? "OpenAI ha rifiutato la chiave API (HTTP 401). Controllala o sostituiscila in Importazioni e API."
+            : unavailable.length
+              ? `Non è stato possibile verificare l’accesso a: ${unavailable.map((item) => `${item.model} (HTTP ${item.status})`).join(", ")}. Controlla i permessi della chiave e del progetto OpenAI.`
+              : "Chiave riconosciuta. Accesso ai modelli usati da Unmatt verificato; disponibilità e utilizzo dipendono dal tuo account OpenAI.",
         });
       } else if (provider === "eodhd" && s.eodhdKey) {
         const url = new URL("https://eodhd.com/api/user");

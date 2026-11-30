@@ -17,6 +17,7 @@ import PreferenceTagInput from "@/components/forms/PreferenceTagInput";
 import {
   getRiskProfileQuestionnaire,
   startRiskProfile,
+  riskProfileErrorMessage,
 } from "@/services/riskProfileService";
 import type { UiLocale } from "@/lib/i18n/ui-copy";
 import { clearProposalPageCache } from "@/lib/portfolio/proposal-page-cache";
@@ -1053,8 +1054,8 @@ export default function OnboardingClient({
         geos: current.geos?.length ? current.geos : ["global"],
       }));
       advanceTo(7);
-    } catch {
-      setError(createCopy.errors.saveProfileNetwork);
+    } catch (error) {
+      setError(riskProfileErrorMessage(error, createCopy.errors.saveProfileNetwork));
     } finally {
       setSavingProfile(false);
     }

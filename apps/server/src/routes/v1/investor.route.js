@@ -9,6 +9,7 @@ const { logRequest } = require('../../utils/loggerHelper');
 const { safeJsonParse } = require('../../utils/helpers');
 const requireInternalJwt = require('../../middlewares/requireInternalJwt');
 const { getInternalErrorDetails, internalErrorBody } = require('../../utils/internalErrorBody');
+const { openAiPublicError } = require('../../utils/openAiPublicError');
 const {
   RiskProfileValidationError,
   getRiskProfileQuestionnaire,
@@ -64,13 +65,7 @@ function handleApiError(res, error, endpoint) {
       message: error.providerMessage || error.message,
     });
 
-    return res.status(503).json({
-      error: 'AI_PROVIDER_UNAVAILABLE',
-      message: 'Servizio AI temporaneamente non disponibile. Riprova tra poco.',
-      provider: error.provider,
-      providerCode: error.providerCode || null,
-      providerType: error.providerType || null,
-    });
+    return res.status(503).json(openAiPublicError(error));
   }
 
   const details = getInternalErrorDetails(error);

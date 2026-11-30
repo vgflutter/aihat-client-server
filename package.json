@@ -1,6 +1,6 @@
 {
   "name": "unmatt-local",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "description": "Unmatt: portfolio generation and analysis on your own computer",
   "main": "apps/desktop/main.cjs",
@@ -27,7 +27,8 @@
     "test:live": "node scripts/live-smoke.cjs",
     "lint": "npm run lint --workspace apps/client",
     "test:desktop": "node scripts/desktop-qa.cjs",
-    "verify:mac": "node scripts/verify-macos.cjs"
+    "verify:mac": "node scripts/verify-macos.cjs",
+    "test:profile-ui": "node scripts/profile-error-qa.cjs"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",

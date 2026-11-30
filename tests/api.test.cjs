@@ -127,12 +127,17 @@ test("OpenAI verification checks every engine model and reports missing access w
   const originalFetch = globalThis.fetch;
   const calls = [];
   let rejectTerra = true;
+  let rejectKey = false;
   secrets.save({ openaiKey: "fake-verification-key" });
   globalThis.fetch = async (input) => {
     const model = decodeURIComponent(new URL(input).pathname.split("/").pop());
     calls.push(model);
     return new Response("{}", {
-      status: rejectTerra && model === "gpt-5.6-terra" ? 403 : 200,
+      status: rejectKey
+        ? 401
+        : rejectTerra && model === "gpt-5.6-terra"
+          ? 403
+          : 200,
     });
   };
   try {
@@ -154,6 +159,15 @@ test("OpenAI verification checks every engine model and reports missing access w
     assert.equal(success.body.ok, true);
     assert.equal(success.body.models.length, 2);
     assert(!JSON.stringify(success.body).includes("fake-verification-key"));
+    rejectKey = true;
+    const authFailure = await request(app)
+      .post("/api/local/settings/verify")
+      .set("Cookie", cookie)
+      .send({ provider: "llm" });
+    assert.equal(authFailure.status, 422);
+    assert.equal(authFailure.body.ok, false);
+    assert.match(authFailure.body.message, /chiave API.*401/i);
+    assert(!JSON.stringify(authFailure.body).includes("fake-verification-key"));
   } finally {
     globalThis.fetch = originalFetch;
     secrets.save({ openaiKey: "" });

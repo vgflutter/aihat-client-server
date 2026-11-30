@@ -29,9 +29,13 @@ jobs:
         run: npx playwright install --with-deps chromium
       - if: runner.os == 'Linux'
         run: npm run test:e2e
+      - if: runner.os == 'Linux'
+        run: npm run test:profile-ui
       - if: always() && runner.os == 'Linux'
         uses: actions/upload-artifact@v4
         with:
           name: browser-checks
-          path: artifacts/browser/
+          path: |
+            artifacts/browser/
+            artifacts/profile-errors/
           retention-days: 14

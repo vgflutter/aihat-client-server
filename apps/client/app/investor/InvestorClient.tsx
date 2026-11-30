@@ -12,6 +12,7 @@ import { useUiCopy } from "@/components/i18n/UiLocaleProvider";
 import {
   getRiskProfileQuestionnaire,
   startRiskProfile,
+  riskProfileErrorMessage,
 } from "@/services/riskProfileService";
 
 import type {
@@ -444,8 +445,8 @@ export default function InvestorClient({
       }
 
       throw new Error("No result returned");
-    } catch {
-      setSubmitError(SAVE_ERROR_MESSAGE);
+    } catch (error) {
+      setSubmitError(riskProfileErrorMessage(error, SAVE_ERROR_MESSAGE));
       setRiskModalPhase("error");
     }
   }
@@ -664,6 +665,7 @@ export default function InvestorClient({
       <RiskProfileLoaderModal
         open={riskModalOpen}
         phase={riskModalPhase}
+        errorMessage={submitError}
         onGoDashboard={() => router.push(returnTo ?? "/dashboard")}
         onRetry={submitAnswers}
         continueLabel={returnTo ? copy.actions.back : undefined}

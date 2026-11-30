@@ -45,6 +45,8 @@ Apri Unmatt e vai in **Importazioni e API**:
    In **Universo investibile → Aggiorna dati EODHD** puoi caricare i metadati dei fondi con il tuo account. I costi dei prodotti vengono inoltre aggiornati quando apri un portafoglio, se il fornitore li rende disponibili.
 4. Completa il profilo investitore e crea o importa un portafoglio.
 
+Se OpenAI risponde **HTTP 401**, la richiesta non è autenticata: controlla la chiave in Importazioni e API. La finestra del profilo distingue questo errore dal credito API esaurito, dai limiti temporanei, dai permessi e dai problemi di rete. Una chiave salvata non è necessariamente riconosciuta dal fornitore; usa **Verifica connessione**.
+
 La prima generazione deve identificare e prezzare l’universo: può richiedere più tempo delle successive. L’app conserva una cache locale. Una proposta non valida non viene salvata come se fosse riuscita.
 
 ## Avvio dal codice

@@ -11,6 +11,7 @@ type RiskProfileLoaderModalProps = {
   onGoDashboard: () => void;
   onRetry?: () => void;
   continueLabel?: string;
+  errorMessage?: string | null;
 };
 
 function RiskProfileLoaderModalContent({
@@ -18,6 +19,7 @@ function RiskProfileLoaderModalContent({
   onGoDashboard,
   onRetry,
   continueLabel,
+  errorMessage,
 }: Omit<RiskProfileLoaderModalProps, "open">) {
   const copy = useUiCopy().investorPage.loader;
   const [canContinue, setCanContinue] = useState(false);
@@ -29,7 +31,8 @@ function RiskProfileLoaderModalContent({
   }, []);
 
   const title = copy.titles[phase];
-  const subtitle = copy.subtitles[phase];
+  const subtitle =
+    phase === "error" && errorMessage ? errorMessage : copy.subtitles[phase];
 
   if (phase === "computing") {
     return (
@@ -37,11 +40,7 @@ function RiskProfileLoaderModalContent({
         <div className={C.midLoaderCard}>
           <div className={C.midLoaderTitle}>{title}</div>
           <p className={C.midLoaderSub}>{subtitle}</p>
-          <BrandProgressBar
-            size="lg"
-            className="relative mt-6"
-            label={title}
-          />
+          <BrandProgressBar size="lg" className="relative mt-6" label={title} />
           <div className={C.midLoaderSteps}>
             {copy.steps.map((step) => (
               <span key={step}>{step}</span>
@@ -82,7 +81,12 @@ function RiskProfileLoaderModalContent({
 
           <div className="flex-1">
             <div className="text-base font-semibold">{title}</div>
-            <div className="mt-1 text-sm text-white/70">{subtitle}</div>
+            <div
+              className="mt-1 text-sm text-white/70"
+              role={phase === "error" ? "alert" : undefined}
+            >
+              {subtitle}
+            </div>
           </div>
         </div>
 

@@ -923,3 +923,18 @@ describe('risk profile readiness for portfolio context recovery', () => {
     expect(db.collections.risk_profiles.updateOne).not.toHaveBeenCalled();
   });
 });
+
+
+describe('risk profile provider errors', () => {
+  it('distinguishes exhausted API quota from rate limiting and never saves a failed profile', async () => {
+    const error = Object.assign(new Error('provider failed'), { provider: 'openai', status: 429, providerCode: 'insufficient_quota', providerType: 'insufficient_quota', providerMessage: 'private upstream detail' });
+    const { app, db } = createInvestorApp({ invokeAI: jest.fn(async () => { throw error; }) });
+    const response = await request(app).post('/api/v1/investor/risk-profile').send({ answers: validAnswers() });
+    expect(response.status).toBe(503);
+    expect(response.body.providerCode).toBe('insufficient_quota');
+    expect(response.body.providerStatus).toBe(429);
+    expect(response.body.message).toMatch(/credito|spesa/i);
+    expect(JSON.stringify(response.body)).not.toContain('private upstream detail');
+    expect(db.collections.risk_profiles.updateOne).not.toHaveBeenCalled();
+  });
+});
